@@ -1,0 +1,21 @@
+.env
+.env.*
+!.env.example
+.venv
+__pycache__
+*.pyc
+.pytest_cache/
+
+# Logs and Office lock files
+*.log
+~$*
+
+# Output of the optional SharePoint script (could contain a company's file list)
+delta_state.json
+library_items.csv
+
+# Parsed-document cache for Part 1 (rebuilt from the PDFs by parse.py)
+part1_documents/cache/
+
+# The package built by make_package.py
+*_USBridge_Exercise.zip

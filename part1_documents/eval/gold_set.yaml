@@ -1,0 +1,186 @@
+# Gold set for Part 1 (questions about the NEWER edition, the 2023 CMS, January 1, 2023).
+#
+# HOW IT WAS WRITTEN: each answerable item was written by reading the text of the PDF page named in `gold_page`
+# (not by looking at retrieval output). `gold_phrase` is copied from that page. The unanswerable items were written
+# first as topics, then each `absent_terms` entry was searched in the raw text of every page of BOTH PDFs (count 0).
+#
+# LIMITS (also stated in outputs/evaluation.md): the gold items were written from the same documents by the same
+# author who built the tool, so this is NOT a blind test. 25 questions is a small sample.
+#
+# Page = PDF page index = table-of-contents page (verified at start-up by parse.py).
+#   kind: answerable | clear-absent | near-miss
+#   near-miss = the question shares ordinary words with the specification (welding, steel, fabricator ...) but asks
+#   for something it does not contain, so a keyword search can find chunks and the tool must still say "not found".
+
+- id: G01
+  question: "Which welding processes may be used for structural steel fabrication?"
+  kind: answerable
+  gold_section: "513.21"
+  gold_page: 392
+  gold_phrase: "Perform welding by the shielded metal-arc, submerged arc, flux cored arc, or stud welding process."
+
+- id: G02
+  question: "How many levels of fabricator qualification are there?"
+  kind: answerable
+  gold_section: "513.03"
+  gold_page: 382
+  gold_phrase: "There are eight levels of fabricator qualification."
+
+- id: G03
+  question: "Who may accept subletting of fabrication processes that need specialized machinery?"
+  kind: answerable
+  gold_section: "513.02"
+  gold_page: 382
+  gold_phrase: "The Office of Materials Management may accept subletting of processes that require specialized machinery or knowledge."
+
+- id: G04
+  question: "When must the prefabrication meeting be held for fabrication levels 1 through 6?"
+  kind: answerable
+  gold_section: "513.07"
+  gold_page: 384
+  gold_phrase: "at least 3 days after the Department receives shop drawings"
+
+- id: G05
+  question: "What is the maximum temperature of the heated area when straightening rolled material with heat?"
+  kind: answerable
+  gold_section: "513.11"
+  gold_page: 385
+  gold_phrase: "Do not allow the temperature of the heated area to exceed 1150"
+
+- id: G06
+  question: "How much notice must the Department be given before nondestructive testing?"
+  kind: answerable
+  gold_section: "513.25"
+  gold_page: 395
+  gold_phrase: "notify the Department at least 48 hours before performing nondestructive testing"
+
+- id: G07
+  question: "How many studs may be welded before a field bend test of the welds is required?"
+  kind: answerable
+  gold_section: "513.22"
+  gold_page: 393
+  gold_phrase: "Do not weld more than 500 studs without the welds being field bend tested"
+
+- id: G08
+  question: "What is the minimum radiograph film size?"
+  kind: answerable
+  gold_section: "513.25"
+  gold_page: 395
+  gold_phrase: "a minimum film size of 4 1/2"
+
+- id: G09
+  question: "In which months may abrasive blasting and painting be performed in the field?"
+  kind: answerable
+  gold_section: "514.06"
+  gold_page: 405
+  gold_phrase: "Perform abrasive blasting and painting in the field from April 1 to October 31"
+
+- id: G10
+  question: "Below what temperature must inorganic zinc primer not be applied?"
+  kind: answerable
+  gold_section: "514.06"
+  gold_page: 405
+  gold_phrase: "Do not apply Inorganic Zinc Primer if the steel, air, and paint temperature is below 40"
+
+- id: G11
+  question: "To which SSPC standard must steel to be painted be abrasive blasted?"
+  kind: answerable
+  gold_section: "514.13"
+  gold_page: 409
+  gold_phrase: "Abrasive blast all steel to be painted according to SSPC-SP 10"
+
+- id: G12
+  question: "What surface profile must blasting abrasives provide?"
+  kind: answerable
+  gold_section: "514.13"
+  gold_page: 409
+  gold_phrase: "All abrasives shall provide a profile from 1.5 to 3.5 mils"
+
+- id: G13
+  question: "How soon must a prime coat be applied after shop blast cleaning?"
+  kind: answerable
+  gold_section: "514.13"
+  gold_page: 410
+  gold_phrase: "Apply a prime coat to structural steel that was blast cleaned in the fabricator's shop within 24 hours"
+
+- id: G14
+  question: "How many locations of coating are removed for inspection on rolled beam structures?"
+  kind: answerable
+  gold_section: "514.21"
+  gold_page: 421
+  gold_phrase: "remove a minimum of one location per 300 linear feet of beam line"
+
+- id: G15
+  question: "What minimum Charpy V-notch value is required for A709 Grade 70W steel?"
+  kind: answerable
+  gold_section: "711.01"
+  gold_page: 824
+  gold_phrase: "25 ft-lb @ -10"
+
+- id: G16
+  question: "Which ASTM standard governs the galvanizing of steel?"
+  kind: answerable
+  gold_section: "711.02"
+  gold_page: 824
+  gold_phrase: "Furnish galvanize steel according to ASTM A 123 after cutting, bending, and welding."
+
+- id: G17
+  question: "How must girders and beams be placed for shipping and storage?"
+  kind: answerable
+  gold_section: "513.26"
+  gold_page: 397
+  gold_phrase: "Place and shore girders and beams in an upright position for shipping"
+
+- id: G18
+  question: "What does the specification require for a Pratt truss bridge?"
+  kind: clear-absent
+  absent_terms: ["pratt"]
+
+- id: G19
+  question: "What are the requirements for installing solar panels on a bridge?"
+  kind: clear-absent
+  absent_terms: ["solar panel"]
+
+- id: G20
+  question: "How should a cable-stayed bridge be erected?"
+  kind: clear-absent
+  absent_terms: ["cable-stayed"]
+
+- id: G21
+  question: "What is the charge for helicopter delivery of steel to the site?"
+  kind: clear-absent
+  absent_terms: ["helicopter"]
+
+- id: G22
+  question: "What is the maximum interpass temperature during welding?"
+  kind: near-miss
+  absent_terms: ["interpass"]
+
+- id: G23
+  question: "What are the requirements for fireproofing structural steel members?"
+  kind: near-miss
+  absent_terms: ["fireproof"]
+
+- id: G24
+  question: "What color samples must the fabricator submit before painting?"
+  kind: near-miss
+  absent_terms: ["color sample"]
+
+- id: G25
+  question: "What is the prequalification fee for a fabricator?"
+  kind: near-miss
+  absent_terms: ["prequalification fee"]
+
+# Added in the final-fix round (after the first 25 were written and scored). Both topics were searched in the raw text of
+# every page of BOTH PDFs first: "post-weld", "heat treatment" and "stress relie" occur 0 times in each; "intumescent"
+# occurs 0 times in each. G26 shares ordinary words with the specification (weld, heat, girders) and the tool does NOT
+# refuse it (a real miss, kept in the set); G27 is refused only because of the unknown-word guard.
+- id: G26
+  question: "What are the requirements for post-weld heat treatment of welded girders?"
+  kind: near-miss
+  absent_terms: ["post-weld", "heat treatment", "stress relie"]
+
+- id: G27
+  question: "How many coats of intumescent paint are required on structural steel?"
+  kind: near-miss
+  absent_terms: ["intumescent"]

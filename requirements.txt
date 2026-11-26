@@ -1,0 +1,16 @@
+anthropic
+python-dotenv
+pytest
+pandas
+pymupdf
+rank-bm25
+reportlab
+matplotlib
+python-docx
+msal
+requests
+# Pinned: newer pydantic-core builds were blocked by Windows Application Control on my machine.
+pydantic==2.13.4
+pyyaml
+streamlit
+# Windows note: if pip.exe is blocked on your machine, install with  .venv\Scripts\python.exe -m pip install -r requirements.txt  (or one package at a time, e.g.  .venv\Scripts\python.exe -m pip install pymupdf).

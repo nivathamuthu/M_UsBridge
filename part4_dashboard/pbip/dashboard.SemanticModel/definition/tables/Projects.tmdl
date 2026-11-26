@@ -1,0 +1,407 @@
+table Projects
+	lineageTag: 97f71bd0-7aae-553a-bedf-28bcca56e3c6
+
+	column project
+		dataType: string
+		lineageTag: 39cba72f-2e45-581c-8398-cce9768c3c63
+		summarizeBy: none
+		sourceColumn: project
+
+		annotation SummarizationSetBy = Automatic
+
+	column bridge_type
+		dataType: string
+		lineageTag: 896aa65d-d8cc-534b-a603-c14b770bb1f6
+		summarizeBy: none
+		sourceColumn: bridge_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column scope
+		dataType: string
+		lineageTag: 1258f776-e907-58c2-8012-36ae39a6fb9d
+		summarizeBy: none
+		sourceColumn: scope
+
+		annotation SummarizationSetBy = Automatic
+
+	column span_ft
+		dataType: int64
+		formatString: 0
+		lineageTag: 69bbda48-cffd-5534-aa42-6bd9013973d7
+		summarizeBy: none
+		sourceColumn: span_ft
+
+		annotation SummarizationSetBy = Automatic
+
+	column width_ft
+		dataType: int64
+		formatString: 0
+		lineageTag: 059dc5d9-c821-5062-9034-82bf04368f6e
+		summarizeBy: none
+		sourceColumn: width_ft
+
+		annotation SummarizationSetBy = Automatic
+
+	column deck
+		dataType: string
+		lineageTag: a892dc85-bb0a-548c-bf51-322da88cd894
+		summarizeBy: none
+		sourceColumn: deck
+
+		annotation SummarizationSetBy = Automatic
+
+	column finish
+		dataType: string
+		lineageTag: 6f43ded4-634b-53a5-a594-70ed72684d38
+		summarizeBy: none
+		sourceColumn: finish
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_type
+		dataType: string
+		lineageTag: 6eb1ee2c-9210-55ed-9eb9-de451b24c924
+		summarizeBy: none
+		sourceColumn: customer_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column state
+		dataType: string
+		lineageTag: 6c040261-53d1-545d-9bbd-dc2e8760c205
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+	column contract_usd
+		dataType: int64
+		formatString: $#,0
+		lineageTag: 63fa895a-3e89-51d0-b41b-f21a22b7bd8c
+		summarizeBy: sum
+		sourceColumn: contract_usd
+
+		annotation SummarizationSetBy = Automatic
+
+	column est_weight_lb
+		dataType: int64
+		formatString: #,0
+		lineageTag: 517fc061-050b-524a-aa00-f3f1aea6a056
+		summarizeBy: sum
+		sourceColumn: est_weight_lb
+
+		annotation SummarizationSetBy = Automatic
+
+	column actual_weight_lb
+		dataType: int64
+		formatString: #,0
+		lineageTag: b8e5e8c9-b76e-5147-a819-645dbfca3ef7
+		summarizeBy: sum
+		sourceColumn: actual_weight_lb
+
+		annotation SummarizationSetBy = Automatic
+
+	column est_hours
+		dataType: int64
+		formatString: #,0
+		lineageTag: 93505e29-1a50-5a4c-a345-a11d8b3bf9dc
+		summarizeBy: sum
+		sourceColumn: est_hours
+
+		annotation SummarizationSetBy = Automatic
+
+	column actual_hours
+		dataType: int64
+		formatString: #,0
+		lineageTag: 94b54d23-2740-5ab7-bd83-8f0d325e4473
+		summarizeBy: sum
+		sourceColumn: actual_hours
+
+		annotation SummarizationSetBy = Automatic
+
+	column promised_ship
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 701eb6a8-cf43-5a0e-9c46-ebe260011606
+		summarizeBy: none
+		sourceColumn: promised_ship
+
+		annotation SummarizationSetBy = Automatic
+
+	column actual_ship
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: bff44fb5-a830-5b68-ae18-1460ab350d97
+		summarizeBy: none
+		sourceColumn: actual_ship
+
+		annotation SummarizationSetBy = Automatic
+
+	column ncrs
+		dataType: int64
+		formatString: 0
+		lineageTag: 6b0cabda-5f6f-574d-8d25-e04cd9e1a04f
+		summarizeBy: sum
+		sourceColumn: ncrs
+
+		annotation SummarizationSetBy = Automatic
+
+	column days_late = ```
+			MAX( 0, DATEDIFF( Projects[promised_ship], Projects[actual_ship], DAY ) )
+			```
+		dataType: int64
+		formatString: 0
+		lineageTag: 6afab641-ead7-5cfb-b806-bec6b25fa6d1
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column ship_status = ```
+			IF(
+			    Projects[actual_ship] < Projects[promised_ship], "Early",
+			    IF( Projects[actual_ship] = Projects[promised_ship], "On time", "Late" )
+			)
+			```
+		dataType: string
+		lineageTag: 730c9b0d-73f0-5fc9-98d6-69443fc389d4
+		summarizeBy: none
+		sortByColumn: ship_status_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column ship_status_order = ```
+			IF(
+			    Projects[actual_ship] < Projects[promised_ship], 1,
+			    IF( Projects[actual_ship] = Projects[promised_ship], 2, 3 )
+			)
+			```
+		dataType: int64
+		formatString: 0
+		lineageTag: 36ec364c-8647-5954-8f55-2c1b8ee9b6f0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	measure 'On-Time %' = ```
+			DIVIDE(
+			    COALESCE(
+			        CALCULATE(
+			            COUNTROWS( Projects ),
+			            FILTER( Projects, Projects[actual_ship] <= Projects[promised_ship] )
+			        ),
+			        0
+			    ),
+			    COUNTROWS( Projects )
+			)
+			```
+		formatString: 0.0%
+		lineageTag: 9fb81f2a-e7cf-5aaf-b7a2-8f9671189078
+
+	measure 'Hours Variance %' = ```
+			DIVIDE(
+			    SUM( Projects[actual_hours] ) - SUM( Projects[est_hours] ),
+			    SUM( Projects[est_hours] )
+			)
+			```
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: d5b28e02-5f5b-5faa-a4a3-18c6cf6bfe26
+
+	measure 'Weight Variance %' = ```
+			DIVIDE(
+			    SUM( Projects[actual_weight_lb] ) - SUM( Projects[est_weight_lb] ),
+			    SUM( Projects[est_weight_lb] )
+			)
+			```
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: a1a61ce1-40cc-5e20-9bf7-f5cabf64c15e
+
+	measure 'Fabrication Hours per Ton' = ```
+			DIVIDE(
+			    SUM( Projects[actual_hours] ),
+			    DIVIDE( SUM( Projects[actual_weight_lb] ), 2000 )
+			)
+			```
+		formatString: 0.00
+		lineageTag: f8ed238d-9239-56d1-b084-7c2a05914921
+
+	measure 'NCR Count' = ```
+			SUM( Projects[ncrs] )
+			```
+		formatString: 0
+		lineageTag: 4a1daa30-cef8-55c7-a253-68dcd3edde9b
+
+	measure 'NCRs per Project' = ```
+			DIVIDE( [NCR Count], COUNTROWS( Projects ) )
+			```
+		formatString: 0.00
+		lineageTag: de1a8443-8dfd-5c76-89ba-4f1f49c77028
+
+	measure 'Avg Days Late (late shipments only)' = ```
+			AVERAGEX(
+			    FILTER( Projects, Projects[actual_ship] > Projects[promised_ship] ),
+			    DATEDIFF( Projects[promised_ship], Projects[actual_ship], DAY )
+			)
+			```
+		formatString: 0.00#
+		lineageTag: 1191bad3-edcb-57aa-ade3-5df5afde8e63
+
+	measure 'Avg Days Late (all projects, on time = 0)' = ```
+			AVERAGEX(
+			    Projects,
+			    MAX( 0, DATEDIFF( Projects[promised_ship], Projects[actual_ship], DAY ) )
+			)
+			```
+		formatString: 0.00#
+		lineageTag: 7f7e2f61-808b-5214-b8d4-9f699b1e3c81
+
+	measure 'Project Count' = ```
+			COUNTROWS( Projects )
+			```
+		formatString: 0
+		lineageTag: 78cfebde-7d27-5190-89d2-5568d446d634
+
+	measure 'Late Shipments Count' = ```
+			COALESCE(
+			    COUNTROWS(
+			        FILTER( Projects, Projects[actual_ship] > Projects[promised_ship] )
+			    ),
+			    0
+			)
+			```
+		formatString: 0
+		lineageTag: 60d990ae-56db-5833-a60c-5d5b2ea62a44
+
+	measure 'Contract USD on Late Shipments' = ```
+			COALESCE(
+			    CALCULATE(
+			        SUM( Projects[contract_usd] ),
+			        FILTER( Projects, Projects[actual_ship] > Projects[promised_ship] )
+			    ),
+			    0
+			)
+			```
+		formatString: $#,0
+		lineageTag: e9bb1894-033e-5ad1-b753-35aa6f4eae98
+
+	measure 'Hours Variance % (simple avg)' = ```
+			AVERAGEX(
+			    Projects,
+			    DIVIDE( Projects[actual_hours] - Projects[est_hours], Projects[est_hours] )
+			)
+			```
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: 07370414-42cd-50e6-ad85-d8008d3cbd9e
+
+	measure 'Weight Variance % (simple avg)' = ```
+			AVERAGEX(
+			    Projects,
+			    DIVIDE( Projects[actual_weight_lb] - Projects[est_weight_lb], Projects[est_weight_lb] )
+			)
+			```
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: a17790f0-1378-518a-be27-1cdbd883017c
+
+	measure 'Fabrication Hours per Ton (simple avg)' = ```
+			AVERAGEX(
+			    Projects,
+			    DIVIDE( Projects[actual_hours], Projects[actual_weight_lb] / 2000 )
+			)
+			```
+		formatString: 0.00
+		lineageTag: 00b3fa8e-0870-5518-995f-9b281f87be35
+
+	measure 'On-Time Count' = ```
+			COALESCE(
+			    COUNTROWS(
+			        FILTER( Projects, Projects[actual_ship] <= Projects[promised_ship] )
+			    ),
+			    0
+			)
+			```
+		formatString: 0
+		lineageTag: ca03a3dc-9487-5180-b061-bab0540cb3a5
+
+	measure 'Estimated Hours' = ```
+			SUM( Projects[est_hours] )
+			```
+		formatString: #,0
+		lineageTag: 390c4d70-4048-5c02-af72-22910123c97b
+
+	measure 'Actual Hours' = ```
+			SUM( Projects[actual_hours] )
+			```
+		formatString: #,0
+		lineageTag: 9783063b-2096-52e3-a684-0f86c1da0302
+
+	measure 'Estimated Weight (thousand lb)' = ```
+			DIVIDE( SUM( Projects[est_weight_lb] ), 1000 )
+			```
+		formatString: #,0.0
+		lineageTag: cb3eb9ef-0692-50e1-878c-fc0b049a2876
+
+	measure 'Actual Weight (thousand lb)' = ```
+			DIVIDE( SUM( Projects[actual_weight_lb] ), 1000 )
+			```
+		formatString: #,0.0
+		lineageTag: 7a6db394-1585-513a-bb23-65fad273ccbb
+
+	measure 'Actual Tons' = ```
+			DIVIDE( SUM( Projects[actual_weight_lb] ), 2000 )
+			```
+		formatString: #,0.0
+		lineageTag: 7658b984-d4e7-5a03-b92d-b6b6d6c97d92
+
+	measure 'Total Contract USD' = ```
+			SUM( Projects[contract_usd] )
+			```
+		formatString: $#,0
+		lineageTag: c0c1611e-6d2f-58cc-9e04-7a311250aaa2
+
+	measure 'Total Contract USD (thousand)' = ```
+			DIVIDE( SUM( Projects[contract_usd] ), 1000 )
+			```
+		formatString: $#,0\K
+		lineageTag: 3b4231ff-0ffe-5362-89e1-3641ac1b7294
+
+	measure 'Contract USD on Late Shipments (thousand)' = ```
+			DIVIDE( [Contract USD on Late Shipments], 1000 )
+			```
+		formatString: $#,0\K
+		lineageTag: 5f70cb19-6337-53fd-ad45-2415f1c0e16a
+
+	measure 'Late Contract Share' = ```
+			DIVIDE( [Contract USD on Late Shipments], [Total Contract USD] )
+			```
+		formatString: 0.0%
+		lineageTag: 18e01347-4ee9-582e-83d2-169237fbd4aa
+
+	partition Projects = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\GitHub\US_Bridge\M_USBridge_Exercise\part4_dashboard\data.csv"), [Delimiter=",", Columns=17, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {
+					    {"project", type text},
+					    {"bridge_type", type text},
+					    {"scope", type text},
+					    {"span_ft", Int64.Type},
+					    {"width_ft", Int64.Type},
+					    {"deck", type text},
+					    {"finish", type text},
+					    {"customer_type", type text},
+					    {"state", type text},
+					    {"contract_usd", Int64.Type},
+					    {"est_weight_lb", Int64.Type},
+					    {"actual_weight_lb", Int64.Type},
+					    {"est_hours", Int64.Type},
+					    {"actual_hours", Int64.Type},
+					    {"promised_ship", type date},
+					    {"actual_ship", type date},
+					    {"ncrs", Int64.Type}
+				    }, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,10 @@
+[
+  {"chunk_id": "FIX-1-1", "edition": "2023", "item": "900", "item_title": "Fixture Item", "section_id": "900.01", "title": "Fixture welding section",
+   "text": "Weld every fixture plate on the fixture bench. Inspect each fixture weld before the fixture leaves the bench."},
+  {"chunk_id": "FIX-2-1", "edition": "2023", "item": "900", "item_title": "Fixture Item", "section_id": "900.02", "title": "Fixture paint section",
+   "text": "Paint the fixture plate with the fixture primer. Keep the fixture paint dry for two fixture days."},
+  {"chunk_id": "FIX-3-1", "edition": "2023", "item": "900", "item_title": "Fixture Item", "section_id": "900.03", "title": "Fixture submittal section",
+   "text": "Submit the fixture drawings to the fixture engineer. The fixture engineer answers each fixture submittal."},
+  {"chunk_id": "FIX-4-1", "edition": "2023", "item": "900", "item_title": "Fixture Item", "section_id": "900.04", "title": "Fixture storage section",
+   "text": "Store the fixture plates on dry fixture timber away from the fixture ground."}
+]

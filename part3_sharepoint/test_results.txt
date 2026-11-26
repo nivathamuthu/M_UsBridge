@@ -1,0 +1,29 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.3, pytest-9.2.0, pluggy-1.7.0 -- D:\GitHub\US_Bridge\M_USBridge_Exercise\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\GitHub\US_Bridge\M_USBridge_Exercise
+plugins: anyio-4.16.0
+collecting ... collected 20 items
+
+part3_sharepoint/tests/test_part3.py::test_docx_has_all_six_numbered_sections PASSED [  5%]
+part3_sharepoint/tests/test_part3.py::test_docx_embeds_the_diagram PASSED [ 10%]
+part3_sharepoint/tests/test_part3.py::test_pdf_is_2_to_4_pages PASSED    [ 15%]
+part3_sharepoint/tests/test_part3.py::test_pdf_has_the_same_six_sections PASSED [ 20%]
+part3_sharepoint/tests/test_part3.py::test_required_metadata_columns_and_status_values_are_present PASSED [ 25%]
+part3_sharepoint/tests/test_part3.py::test_naming_pattern_is_written_exactly PASSED [ 30%]
+part3_sharepoint/tests/test_part3.py::test_all_required_groups_and_libraries_are_in_the_matrix PASSED [ 35%]
+part3_sharepoint/tests/test_part3.py::test_every_matrix_row_has_one_cell_per_column PASSED [ 40%]
+part3_sharepoint/tests/test_part3.py::test_every_matrix_cell_starts_with_r_c_a_or_dash PASSED [ 45%]
+part3_sharepoint/tests/test_part3.py::test_external_guests_have_no_access_outside_project_documents PASSED [ 50%]
+part3_sharepoint/tests/test_part3.py::test_nobody_but_hr_can_reach_the_hr_site PASSED [ 55%]
+part3_sharepoint/tests/test_part3.py::test_retention_periods_are_labelled_as_proposals_not_legal_facts PASSED [ 60%]
+part3_sharepoint/tests/test_part3.py::test_script_is_marked_untested_in_its_docstring_and_warning PASSED [ 65%]
+part3_sharepoint/tests/test_part3.py::test_script_has_no_secrets_in_the_file PASSED [ 70%]
+part3_sharepoint/tests/test_part3.py::test_script_only_sends_get_requests PASSED [ 75%]
+part3_sharepoint/tests/test_part3.py::test_delta_paging_follows_next_links_until_the_delta_link PASSED [ 80%]
+part3_sharepoint/tests/test_part3.py::test_delta_paging_with_an_empty_library_still_returns_the_delta_link PASSED [ 85%]
+part3_sharepoint/tests/test_part3.py::test_file_row_keeps_missing_columns_empty_and_flags_deleted_items PASSED [ 90%]
+part3_sharepoint/tests/test_part3.py::test_find_library_id_matches_by_name_and_lists_names_when_missing PASSED [ 95%]
+part3_sharepoint/tests/test_part3.py::test_throttling_retry_waits_for_retry_after_then_succeeds PASSED [100%]
+
+============================= 20 passed in 1.62s ==============================

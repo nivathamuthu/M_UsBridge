@@ -1,0 +1,7 @@
+# Binary files: never convert line endings (a CRLF conversion would corrupt them)
+*.pdf binary
+*.pbix binary
+*.docx binary
+*.xlsx binary
+*.png binary
+*.zip binary

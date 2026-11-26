@@ -1,0 +1,43 @@
+project,bridge_type,scope,span_ft,width_ft,deck,finish,customer_type,state,co
+ntract_usd,est_weight_lb,actual_weight_lb,est_hours,actual_hours,promised_shi
+p,actual_ship,ncrs
+P-2501,Pedestrian truss,Full bridge,80,10,Concrete,Weathering,Park
+district,OH,185000,30400,29500,620,590,2025-03-14,2025-03-12,0
+P-2502,Vehicle truss,Full
+bridge,120,24,Concrete,Galvanized,County,PA,640000,273600,298200,1900,2240,20
+25-04-04,2025-04-25,3
+P-2503,Pedestrian truss,Full bridge,60,8,Open
+grid,Galvanized,City,OH,120000,16300,16600,450,470,2025-04-18,2025-04-18,1
+P-2504,Pedestrian bowstring,Full
+bridge,100,12,Concrete,Weathering,Contractor,KY,260000,52800,58600,860,1010,2
+025-05-09,2025-05-23,2
+P-2505,Vehicle truss,Full bridge,160,28,Concrete,Weathering,State
+DOT,TX,1150000,537600,559100,3300,3480,2025-06-20,2025-07-03,4
+P-2506,Pedestrian truss,Fabrication only,40,8,None,Galvanized,Park
+district,IN,78000,5800,5600,300,280,2025-06-27,2025-06-24,0
+P-2507,Pedestrian truss,Full
+bridge,90,10,Corrugated,Weathering,Contractor,MI,210000,32400,32400,700,690,2
+025-07-25,2025-07-25,1
+P-2508,Pedestrian bowstring,Full
+bridge,120,12,Concrete,Galvanized,City,NY,340000,69100,78100,1050,1240,2025-
+08-15,2025-09-05,2
+P-2509,Vehicle truss,Full
+bridge,100,20,Concrete,Galvanized,County,OH,520000,176000,172500,1600,1580,20
+25-09-12,2025-09-10,1
+P-2510,Pedestrian truss,Full bridge,70,10,Corrugated,Galvanized,Park
+district,WV,150000,24500,26500,520,610,2025-10-03,2025-10-10,2
+P-2511,Pedestrian truss,Fabrication
+only,110,12,None,Weathering,Contractor,PR,295000,29000,30400,900,960,2025-10-
+31,2025-11-14,1
+P-2512,Vehicle truss,Full
+bridge,140,24,Concrete,Weathering,Contractor,TX,870000,352800,349300,2600,255
+0,2025-11-21,2025-11-21,0
+P-2601,Pedestrian truss,Full bridge,50,8,Open
+grid,Galvanized,City,OH,98000,13200,12800,380,360,2026-01-16,2026-01-14,0
+P-2602,Pedestrian bowstring,Full bridge,140,12,Concrete,Weathering,State
+DOT,ME,410000,87400,97900,1300,1520,2026-02-13,2026-03-06,3
+P-2603,Vehicle truss,Full
+bridge,80,20,Concrete,Galvanized,County,IN,430000,131200,135100,1350,1400,202
+6-03-20,2026-03-27,1
+P-2604,Pedestrian truss,Full bridge,120,12,Corrugated,Weathering,Park
+district,PA,275000,57600,56400,880,850,2026-04-17,2026-04-15,0

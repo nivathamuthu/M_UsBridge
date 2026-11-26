@@ -1,0 +1,311 @@
+level,group,n_projects,metric,method,value,numerator,denominator
+project,P-2501,1,on_time,per project (1 = on time),1.0,,
+project,P-2501,1,days_late,per project,0.0,,
+project,P-2501,1,hours_var_pct,per project,-4.8387,-30.0,620.0
+project,P-2501,1,weight_var_pct,per project,-2.9605,-900.0,30400.0
+project,P-2501,1,hours_per_ton,per project,40.0,590.0,14.75
+project,P-2501,1,ncrs,per project,0.0,,
+project,P-2501,1,late_contract_usd,per project,0.0,,
+project,P-2502,1,on_time,per project (1 = on time),0.0,,
+project,P-2502,1,days_late,per project,21.0,,
+project,P-2502,1,hours_var_pct,per project,17.8947,340.0,1900.0
+project,P-2502,1,weight_var_pct,per project,8.9912,24600.0,273600.0
+project,P-2502,1,hours_per_ton,per project,15.0235,2240.0,149.1
+project,P-2502,1,ncrs,per project,3.0,,
+project,P-2502,1,late_contract_usd,per project,640000.0,,
+project,P-2503,1,on_time,per project (1 = on time),1.0,,
+project,P-2503,1,days_late,per project,0.0,,
+project,P-2503,1,hours_var_pct,per project,4.4444,20.0,450.0
+project,P-2503,1,weight_var_pct,per project,1.8405,300.0,16300.0
+project,P-2503,1,hours_per_ton,per project,56.6265,470.0,8.3
+project,P-2503,1,ncrs,per project,1.0,,
+project,P-2503,1,late_contract_usd,per project,0.0,,
+project,P-2504,1,on_time,per project (1 = on time),0.0,,
+project,P-2504,1,days_late,per project,14.0,,
+project,P-2504,1,hours_var_pct,per project,17.4419,150.0,860.0
+project,P-2504,1,weight_var_pct,per project,10.9848,5800.0,52800.0
+project,P-2504,1,hours_per_ton,per project,34.471,1010.0,29.3
+project,P-2504,1,ncrs,per project,2.0,,
+project,P-2504,1,late_contract_usd,per project,260000.0,,
+project,P-2505,1,on_time,per project (1 = on time),0.0,,
+project,P-2505,1,days_late,per project,13.0,,
+project,P-2505,1,hours_var_pct,per project,5.4545,180.0,3300.0
+project,P-2505,1,weight_var_pct,per project,3.9993,21500.0,537600.0
+project,P-2505,1,hours_per_ton,per project,12.4486,3480.0,279.55
+project,P-2505,1,ncrs,per project,4.0,,
+project,P-2505,1,late_contract_usd,per project,1150000.0,,
+project,P-2506,1,on_time,per project (1 = on time),1.0,,
+project,P-2506,1,days_late,per project,0.0,,
+project,P-2506,1,hours_var_pct,per project,-6.6667,-20.0,300.0
+project,P-2506,1,weight_var_pct,per project,-3.4483,-200.0,5800.0
+project,P-2506,1,hours_per_ton,per project,100.0,280.0,2.8
+project,P-2506,1,ncrs,per project,0.0,,
+project,P-2506,1,late_contract_usd,per project,0.0,,
+project,P-2507,1,on_time,per project (1 = on time),1.0,,
+project,P-2507,1,days_late,per project,0.0,,
+project,P-2507,1,hours_var_pct,per project,-1.4286,-10.0,700.0
+project,P-2507,1,weight_var_pct,per project,0.0,0.0,32400.0
+project,P-2507,1,hours_per_ton,per project,42.5926,690.0,16.2
+project,P-2507,1,ncrs,per project,1.0,,
+project,P-2507,1,late_contract_usd,per project,0.0,,
+project,P-2508,1,on_time,per project (1 = on time),0.0,,
+project,P-2508,1,days_late,per project,21.0,,
+project,P-2508,1,hours_var_pct,per project,18.0952,190.0,1050.0
+project,P-2508,1,weight_var_pct,per project,13.0246,9000.0,69100.0
+project,P-2508,1,hours_per_ton,per project,31.7542,1240.0,39.05
+project,P-2508,1,ncrs,per project,2.0,,
+project,P-2508,1,late_contract_usd,per project,340000.0,,
+project,P-2509,1,on_time,per project (1 = on time),1.0,,
+project,P-2509,1,days_late,per project,0.0,,
+project,P-2509,1,hours_var_pct,per project,-1.25,-20.0,1600.0
+project,P-2509,1,weight_var_pct,per project,-1.9886,-3500.0,176000.0
+project,P-2509,1,hours_per_ton,per project,18.3188,1580.0,86.25
+project,P-2509,1,ncrs,per project,1.0,,
+project,P-2509,1,late_contract_usd,per project,0.0,,
+project,P-2510,1,on_time,per project (1 = on time),0.0,,
+project,P-2510,1,days_late,per project,7.0,,
+project,P-2510,1,hours_var_pct,per project,17.3077,90.0,520.0
+project,P-2510,1,weight_var_pct,per project,8.1633,2000.0,24500.0
+project,P-2510,1,hours_per_ton,per project,46.0377,610.0,13.25
+project,P-2510,1,ncrs,per project,2.0,,
+project,P-2510,1,late_contract_usd,per project,150000.0,,
+project,P-2511,1,on_time,per project (1 = on time),0.0,,
+project,P-2511,1,days_late,per project,14.0,,
+project,P-2511,1,hours_var_pct,per project,6.6667,60.0,900.0
+project,P-2511,1,weight_var_pct,per project,4.8276,1400.0,29000.0
+project,P-2511,1,hours_per_ton,per project,63.1579,960.0,15.2
+project,P-2511,1,ncrs,per project,1.0,,
+project,P-2511,1,late_contract_usd,per project,295000.0,,
+project,P-2512,1,on_time,per project (1 = on time),1.0,,
+project,P-2512,1,days_late,per project,0.0,,
+project,P-2512,1,hours_var_pct,per project,-1.9231,-50.0,2600.0
+project,P-2512,1,weight_var_pct,per project,-0.9921,-3500.0,352800.0
+project,P-2512,1,hours_per_ton,per project,14.6006,2550.0,174.65
+project,P-2512,1,ncrs,per project,0.0,,
+project,P-2512,1,late_contract_usd,per project,0.0,,
+project,P-2601,1,on_time,per project (1 = on time),1.0,,
+project,P-2601,1,days_late,per project,0.0,,
+project,P-2601,1,hours_var_pct,per project,-5.2632,-20.0,380.0
+project,P-2601,1,weight_var_pct,per project,-3.0303,-400.0,13200.0
+project,P-2601,1,hours_per_ton,per project,56.25,360.0,6.4
+project,P-2601,1,ncrs,per project,0.0,,
+project,P-2601,1,late_contract_usd,per project,0.0,,
+project,P-2602,1,on_time,per project (1 = on time),0.0,,
+project,P-2602,1,days_late,per project,21.0,,
+project,P-2602,1,hours_var_pct,per project,16.9231,220.0,1300.0
+project,P-2602,1,weight_var_pct,per project,12.0137,10500.0,87400.0
+project,P-2602,1,hours_per_ton,per project,31.0521,1520.0,48.95
+project,P-2602,1,ncrs,per project,3.0,,
+project,P-2602,1,late_contract_usd,per project,410000.0,,
+project,P-2603,1,on_time,per project (1 = on time),0.0,,
+project,P-2603,1,days_late,per project,7.0,,
+project,P-2603,1,hours_var_pct,per project,3.7037,50.0,1350.0
+project,P-2603,1,weight_var_pct,per project,2.9726,3900.0,131200.0
+project,P-2603,1,hours_per_ton,per project,20.7254,1400.0,67.55
+project,P-2603,1,ncrs,per project,1.0,,
+project,P-2603,1,late_contract_usd,per project,430000.0,,
+project,P-2604,1,on_time,per project (1 = on time),1.0,,
+project,P-2604,1,days_late,per project,0.0,,
+project,P-2604,1,hours_var_pct,per project,-3.4091,-30.0,880.0
+project,P-2604,1,weight_var_pct,per project,-2.0833,-1200.0,57600.0
+project,P-2604,1,hours_per_ton,per project,30.1418,850.0,28.2
+project,P-2604,1,ncrs,per project,0.0,,
+project,P-2604,1,late_contract_usd,per project,0.0,,
+all,All projects,16,on_time_pct,sum/sum,50.0,8.0,16.0
+all,All projects,16,on_time_pct,simple average,50.0,,
+all,All projects,16,hours_var_pct,sum/sum,5.9861,1120.0,18710.0
+all,All projects,16,hours_var_pct,simple average,5.197,,
+all,All projects,16,weight_var_pct,sum/sum,3.6672,69300.0,1889700.0
+all,All projects,16,weight_var_pct,simple average,3.2697,,
+all,All projects,16,hours_per_ton,sum/sum,20.245,19830.0,979.5
+all,All projects,16,hours_per_ton,simple average,38.325,,
+all,All projects,16,ncrs_per_project,sum/sum,1.3125,21.0,16.0
+all,All projects,16,ncrs_per_project,simple average,1.3125,,
+all,All projects,16,n_projects,count,16.0,,
+all,All projects,16,on_time_count,count,8.0,,
+all,All projects,16,late_shipments,count,8.0,,
+all,All projects,16,ncrs_total,sum,21.0,,
+all,All projects,16,days_late_total,sum,118.0,,
+all,All projects,16,contract_usd_on_late,sum,3675000.0,,
+all,All projects,16,avg_days_late,HEADLINE: total days late / late shipments only,14.75,118.0,8.0
+all,All projects,16,avg_days_late_all_projects,SECONDARY: total days late / all projects (on time = 0 days),7.375,118.0,16.0
+bridge_type,Pedestrian bowstring,3,on_time_pct,sum/sum,0.0,0.0,3.0
+bridge_type,Pedestrian bowstring,3,on_time_pct,simple average,0.0,,
+bridge_type,Pedestrian bowstring,3,hours_var_pct,sum/sum,17.4455,560.0,3210.0
+bridge_type,Pedestrian bowstring,3,hours_var_pct,simple average,17.4867,,
+bridge_type,Pedestrian bowstring,3,weight_var_pct,sum/sum,12.0879,25300.0,209300.0
+bridge_type,Pedestrian bowstring,3,weight_var_pct,simple average,12.0077,,
+bridge_type,Pedestrian bowstring,3,hours_per_ton,sum/sum,32.1398,3770.0,117.3
+bridge_type,Pedestrian bowstring,3,hours_per_ton,simple average,32.4257,,
+bridge_type,Pedestrian bowstring,3,ncrs_per_project,sum/sum,2.3333,7.0,3.0
+bridge_type,Pedestrian bowstring,3,ncrs_per_project,simple average,2.3333,,
+bridge_type,Pedestrian bowstring,3,n_projects,count,3.0,,
+bridge_type,Pedestrian bowstring,3,on_time_count,count,0.0,,
+bridge_type,Pedestrian bowstring,3,late_shipments,count,3.0,,
+bridge_type,Pedestrian bowstring,3,ncrs_total,sum,7.0,,
+bridge_type,Pedestrian bowstring,3,days_late_total,sum,56.0,,
+bridge_type,Pedestrian bowstring,3,contract_usd_on_late,sum,1010000.0,,
+bridge_type,Pedestrian bowstring,3,avg_days_late,HEADLINE: total days late / late shipments only,18.6667,56.0,3.0
+bridge_type,Pedestrian bowstring,3,avg_days_late_all_projects,SECONDARY: total days late / all projects (on time = 0 days),18.6667,56.0,3.0
+bridge_type,Pedestrian truss,8,on_time_pct,sum/sum,75.0,6.0,8.0
+bridge_type,Pedestrian truss,8,on_time_pct,simple average,75.0,,
+bridge_type,Pedestrian truss,8,hours_var_pct,sum/sum,1.2632,60.0,4750.0
+bridge_type,Pedestrian truss,8,hours_var_pct,simple average,0.8516,,
+bridge_type,Pedestrian truss,8,weight_var_pct,sum/sum,0.478,1000.0,209200.0
+bridge_type,Pedestrian truss,8,weight_var_pct,simple average,0.4136,,
+bridge_type,Pedestrian truss,8,hours_per_ton,sum/sum,45.7659,4810.0,105.1
+bridge_type,Pedestrian truss,8,hours_per_ton,simple average,54.3508,,
+bridge_type,Pedestrian truss,8,ncrs_per_project,sum/sum,0.625,5.0,8.0
+bridge_type,Pedestrian truss,8,ncrs_per_project,simple average,0.625,,
+bridge_type,Pedestrian truss,8,n_projects,count,8.0,,
+bridge_type,Pedestrian truss,8,on_time_count,count,6.0,,
+bridge_type,Pedestrian truss,8,late_shipments,count,2.0,,
+bridge_type,Pedestrian truss,8,ncrs_total,sum,5.0,,
+bridge_type,Pedestrian truss,8,days_late_total,sum,21.0,,
+bridge_type,Pedestrian truss,8,contract_usd_on_late,sum,445000.0,,
+bridge_type,Pedestrian truss,8,avg_days_late,HEADLINE: total days late / late shipments only,10.5,21.0,2.0
+bridge_type,Pedestrian truss,8,avg_days_late_all_projects,SECONDARY: total days late / all projects (on time = 0 days),2.625,21.0,8.0
+bridge_type,Vehicle truss,5,on_time_pct,sum/sum,40.0,2.0,5.0
+bridge_type,Vehicle truss,5,on_time_pct,simple average,40.0,,
+bridge_type,Vehicle truss,5,hours_var_pct,sum/sum,4.6512,500.0,10750.0
+bridge_type,Vehicle truss,5,hours_var_pct,simple average,4.776,,
+bridge_type,Vehicle truss,5,weight_var_pct,sum/sum,2.9228,43000.0,1471200.0
+bridge_type,Vehicle truss,5,weight_var_pct,simple average,2.5965,,
+bridge_type,Vehicle truss,5,hours_per_ton,sum/sum,14.8593,11250.0,757.1
+bridge_type,Vehicle truss,5,hours_per_ton,simple average,16.2234,,
+bridge_type,Vehicle truss,5,ncrs_per_project,sum/sum,1.8,9.0,5.0
+bridge_type,Vehicle truss,5,ncrs_per_project,simple average,1.8,,
+bridge_type,Vehicle truss,5,n_projects,count,5.0,,
+bridge_type,Vehicle truss,5,on_time_count,count,2.0,,
+bridge_type,Vehicle truss,5,late_shipments,count,3.0,,
+bridge_type,Vehicle truss,5,ncrs_total,sum,9.0,,
+bridge_type,Vehicle truss,5,days_late_total,sum,41.0,,
+bridge_type,Vehicle truss,5,contract_usd_on_late,sum,2220000.0,,
+bridge_type,Vehicle truss,5,avg_days_late,HEADLINE: total days late / late shipments only,13.6667,41.0,3.0
+bridge_type,Vehicle truss,5,avg_days_late_all_projects,SECONDARY: total days late / all projects (on time = 0 days),8.2,41.0,5.0
+scope,Fabrication only,2,on_time_pct,sum/sum,50.0,1.0,2.0
+scope,Fabrication only,2,on_time_pct,simple average,50.0,,
+scope,Fabrication only,2,hours_var_pct,sum/sum,3.3333,40.0,1200.0
+scope,Fabrication only,2,hours_var_pct,simple average,0.0,,
+scope,Fabrication only,2,weight_var_pct,sum/sum,3.4483,1200.0,34800.0
+scope,Fabrication only,2,weight_var_pct,simple average,0.6897,,
+scope,Fabrication only,2,hours_per_ton,sum/sum,68.8889,1240.0,18.0
+scope,Fabrication only,2,hours_per_ton,simple average,81.5789,,
+scope,Fabrication only,2,ncrs_per_project,sum/sum,0.5,1.0,2.0
+scope,Fabrication only,2,ncrs_per_project,simple average,0.5,,
+scope,Fabrication only,2,n_projects,count,2.0,,
+scope,Fabrication only,2,on_time_count,count,1.0,,
+scope,Fabrication only,2,late_shipments,count,1.0,,
+scope,Fabrication only,2,ncrs_total,sum,1.0,,
+scope,Fabrication only,2,days_late_total,sum,14.0,,
+scope,Fabrication only,2,contract_usd_on_late,sum,295000.0,,
+scope,Fabrication only,2,avg_days_late,HEADLINE: total days late / late shipments only,14.0,14.0,1.0
+scope,Fabrication only,2,avg_days_late_all_projects,SECONDARY: total days late / all projects (on time = 0 days),7.0,14.0,2.0
+scope,Full bridge,14,on_time_pct,sum/sum,50.0,7.0,14.0
+scope,Full bridge,14,on_time_pct,simple average,50.0,,
+scope,Full bridge,14,hours_var_pct,sum/sum,6.1679,1080.0,17510.0
+scope,Full bridge,14,hours_var_pct,simple average,5.9395,,
+scope,Full bridge,14,weight_var_pct,sum/sum,3.6714,68100.0,1854900.0
+scope,Full bridge,14,weight_var_pct,simple average,3.6382,,
+scope,Full bridge,14,hours_per_ton,sum/sum,19.3344,18590.0,961.5
+scope,Full bridge,14,hours_per_ton,simple average,32.1459,,
+scope,Full bridge,14,ncrs_per_project,sum/sum,1.4286,20.0,14.0
+scope,Full bridge,14,ncrs_per_project,simple average,1.4286,,
+scope,Full bridge,14,n_projects,count,14.0,,
+scope,Full bridge,14,on_time_count,count,7.0,,
+scope,Full bridge,14,late_shipments,count,7.0,,
+scope,Full bridge,14,ncrs_total,sum,20.0,,
+scope,Full bridge,14,days_late_total,sum,104.0,,
+scope,Full bridge,14,contract_usd_on_late,sum,3380000.0,,
+scope,Full bridge,14,avg_days_late,HEADLINE: total days late / late shipments only,14.8571,104.0,7.0
+scope,Full bridge,14,avg_days_late_all_projects,SECONDARY: total days late / all projects (on time = 0 days),7.4286,104.0,14.0
+customer_type,City,3,on_time_pct,sum/sum,66.6667,2.0,3.0
+customer_type,City,3,on_time_pct,simple average,66.6667,,
+customer_type,City,3,hours_var_pct,sum/sum,10.1064,190.0,1880.0
+customer_type,City,3,hours_var_pct,simple average,5.7588,,
+customer_type,City,3,weight_var_pct,sum/sum,9.0264,8900.0,98600.0
+customer_type,City,3,weight_var_pct,simple average,3.9449,,
+customer_type,City,3,hours_per_ton,sum/sum,38.5116,2070.0,53.75
+customer_type,City,3,hours_per_ton,simple average,48.2102,,
+customer_type,City,3,ncrs_per_project,sum/sum,1.0,3.0,3.0
+customer_type,City,3,ncrs_per_project,simple average,1.0,,
+customer_type,City,3,n_projects,count,3.0,,
+customer_type,City,3,on_time_count,count,2.0,,
+customer_type,City,3,late_shipments,count,1.0,,
+customer_type,City,3,ncrs_total,sum,3.0,,
+customer_type,City,3,days_late_total,sum,21.0,,
+customer_type,City,3,contract_usd_on_late,sum,340000.0,,
+customer_type,City,3,avg_days_late,HEADLINE: total days late / late shipments only,21.0,21.0,1.0
+customer_type,City,3,avg_days_late_all_projects,SECONDARY: total days late / all projects (on time = 0 days),7.0,21.0,3.0
+customer_type,Contractor,4,on_time_pct,sum/sum,50.0,2.0,4.0
+customer_type,Contractor,4,on_time_pct,simple average,50.0,,
+customer_type,Contractor,4,hours_var_pct,sum/sum,2.9644,150.0,5060.0
+customer_type,Contractor,4,hours_var_pct,simple average,5.1892,,
+customer_type,Contractor,4,weight_var_pct,sum/sum,0.7923,3700.0,467000.0
+customer_type,Contractor,4,weight_var_pct,simple average,3.7051,,
+customer_type,Contractor,4,hours_per_ton,sum/sum,22.1372,5210.0,235.35
+customer_type,Contractor,4,hours_per_ton,simple average,38.7055,,
+customer_type,Contractor,4,ncrs_per_project,sum/sum,1.0,4.0,4.0
+customer_type,Contractor,4,ncrs_per_project,simple average,1.0,,
+customer_type,Contractor,4,n_projects,count,4.0,,
+customer_type,Contractor,4,on_time_count,count,2.0,,
+customer_type,Contractor,4,late_shipments,count,2.0,,
+customer_type,Contractor,4,ncrs_total,sum,4.0,,
+customer_type,Contractor,4,days_late_total,sum,28.0,,
+customer_type,Contractor,4,contract_usd_on_late,sum,555000.0,,
+customer_type,Contractor,4,avg_days_late,HEADLINE: total days late / late shipments only,14.0,28.0,2.0
+customer_type,Contractor,4,avg_days_late_all_projects,SECONDARY: total days late / all projects (on time = 0 days),7.0,28.0,4.0
+customer_type,County,3,on_time_pct,sum/sum,33.3333,1.0,3.0
+customer_type,County,3,on_time_pct,simple average,33.3333,,
+customer_type,County,3,hours_var_pct,sum/sum,7.6289,370.0,4850.0
+customer_type,County,3,hours_var_pct,simple average,6.7828,,
+customer_type,County,3,weight_var_pct,sum/sum,4.3044,25000.0,580800.0
+customer_type,County,3,weight_var_pct,simple average,3.3251,,
+customer_type,County,3,hours_per_ton,sum/sum,17.2334,5220.0,302.9
+customer_type,County,3,hours_per_ton,simple average,18.0226,,
+customer_type,County,3,ncrs_per_project,sum/sum,1.6667,5.0,3.0
+customer_type,County,3,ncrs_per_project,simple average,1.6667,,
+customer_type,County,3,n_projects,count,3.0,,
+customer_type,County,3,on_time_count,count,1.0,,
+customer_type,County,3,late_shipments,count,2.0,,
+customer_type,County,3,ncrs_total,sum,5.0,,
+customer_type,County,3,days_late_total,sum,28.0,,
+customer_type,County,3,contract_usd_on_late,sum,1070000.0,,
+customer_type,County,3,avg_days_late,HEADLINE: total days late / late shipments only,14.0,28.0,2.0
+customer_type,County,3,avg_days_late_all_projects,SECONDARY: total days late / all projects (on time = 0 days),9.3333,28.0,3.0
+customer_type,Park district,4,on_time_pct,sum/sum,75.0,3.0,4.0
+customer_type,Park district,4,on_time_pct,simple average,75.0,,
+customer_type,Park district,4,hours_var_pct,sum/sum,0.431,10.0,2320.0
+customer_type,Park district,4,hours_var_pct,simple average,0.5983,,
+customer_type,Park district,4,weight_var_pct,sum/sum,-0.2536,-300.0,118300.0
+customer_type,Park district,4,weight_var_pct,simple average,-0.0822,,
+customer_type,Park district,4,hours_per_ton,sum/sum,39.4915,2330.0,59.0
+customer_type,Park district,4,hours_per_ton,simple average,54.0449,,
+customer_type,Park district,4,ncrs_per_project,sum/sum,0.5,2.0,4.0
+customer_type,Park district,4,ncrs_per_project,simple average,0.5,,
+customer_type,Park district,4,n_projects,count,4.0,,
+customer_type,Park district,4,on_time_count,count,3.0,,
+customer_type,Park district,4,late_shipments,count,1.0,,
+customer_type,Park district,4,ncrs_total,sum,2.0,,
+customer_type,Park district,4,days_late_total,sum,7.0,,
+customer_type,Park district,4,contract_usd_on_late,sum,150000.0,,
+customer_type,Park district,4,avg_days_late,HEADLINE: total days late / late shipments only,7.0,7.0,1.0
+customer_type,Park district,4,avg_days_late_all_projects,SECONDARY: total days late / all projects (on time = 0 days),1.75,7.0,4.0
+customer_type,State DOT,2,on_time_pct,sum/sum,0.0,0.0,2.0
+customer_type,State DOT,2,on_time_pct,simple average,0.0,,
+customer_type,State DOT,2,hours_var_pct,sum/sum,8.6957,400.0,4600.0
+customer_type,State DOT,2,hours_var_pct,simple average,11.1888,,
+customer_type,State DOT,2,weight_var_pct,sum/sum,5.12,32000.0,625000.0
+customer_type,State DOT,2,weight_var_pct,simple average,8.0065,,
+customer_type,State DOT,2,hours_per_ton,sum/sum,15.2207,5000.0,328.5
+customer_type,State DOT,2,hours_per_ton,simple average,21.7503,,
+customer_type,State DOT,2,ncrs_per_project,sum/sum,3.5,7.0,2.0
+customer_type,State DOT,2,ncrs_per_project,simple average,3.5,,
+customer_type,State DOT,2,n_projects,count,2.0,,
+customer_type,State DOT,2,on_time_count,count,0.0,,
+customer_type,State DOT,2,late_shipments,count,2.0,,
+customer_type,State DOT,2,ncrs_total,sum,7.0,,
+customer_type,State DOT,2,days_late_total,sum,34.0,,
+customer_type,State DOT,2,contract_usd_on_late,sum,1560000.0,,
+customer_type,State DOT,2,avg_days_late,HEADLINE: total days late / late shipments only,17.0,34.0,2.0
+customer_type,State DOT,2,avg_days_late_all_projects,SECONDARY: total days late / all projects (on time = 0 days),17.0,34.0,2.0

@@ -1,0 +1,35 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.3, pytest-9.2.0, pluggy-1.7.0 -- D:\GitHub\US_Bridge\M_USBridge_Exercise\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\GitHub\US_Bridge\M_USBridge_Exercise
+plugins: anyio-4.16.0
+collecting ... collected 26 items
+
+part4_dashboard/tests/test_prep_data.py::test_row_count_is_16 PASSED     [  3%]
+part4_dashboard/tests/test_prep_data.py::test_column_count_is_17 PASSED  [  7%]
+part4_dashboard/tests/test_prep_data.py::test_no_blank_cells PASSED      [ 11%]
+part4_dashboard/tests/test_prep_data.py::test_deck_none_stays_as_text_not_missing PASSED [ 15%]
+part4_dashboard/tests/test_prep_data.py::test_on_time_count_is_8 PASSED  [ 19%]
+part4_dashboard/tests/test_prep_data.py::test_late_projects_match_the_hand_list PASSED [ 23%]
+part4_dashboard/tests/test_prep_data.py::test_same_day_counts_as_on_time PASSED [ 26%]
+part4_dashboard/tests/test_prep_data.py::test_early_shipment_is_on_time_and_zero_days_late PASSED [ 30%]
+part4_dashboard/tests/test_prep_data.py::test_hand_checked_hours_variance_P2502 PASSED [ 34%]
+part4_dashboard/tests/test_prep_data.py::test_hand_checked_weight_variance_P2501 PASSED [ 38%]
+part4_dashboard/tests/test_prep_data.py::test_hand_checked_total_hours_variance_weighted PASSED [ 42%]
+part4_dashboard/tests/test_prep_data.py::test_hand_checked_total_weight_variance_weighted PASSED [ 46%]
+part4_dashboard/tests/test_prep_data.py::test_hours_per_ton_uses_2000_lb_per_ton PASSED [ 50%]
+part4_dashboard/tests/test_prep_data.py::test_weighted_and_simple_averages_differ PASSED [ 53%]
+part4_dashboard/tests/test_prep_data.py::test_total_days_late_is_118 PASSED [ 57%]
+part4_dashboard/tests/test_prep_data.py::test_headline_avg_days_late_is_over_late_shipments_only PASSED [ 61%]
+part4_dashboard/tests/test_prep_data.py::test_secondary_avg_days_late_counts_on_time_projects_as_zero PASSED [ 65%]
+part4_dashboard/tests/test_prep_data.py::test_avg_days_late_by_type_hand_checked PASSED [ 69%]
+part4_dashboard/tests/test_prep_data.py::test_group_with_no_late_shipment_gives_no_headline_number PASSED [ 73%]
+part4_dashboard/tests/test_prep_data.py::test_contract_value_on_late_shipments PASSED [ 76%]
+part4_dashboard/tests/test_prep_data.py::test_vehicle_truss_on_time_is_2_of_5 PASSED [ 80%]
+part4_dashboard/tests/test_prep_data.py::test_total_ncrs_is_21_and_by_type_is_9_5_7 PASSED [ 84%]
+part4_dashboard/tests/test_prep_data.py::test_validation_has_project_count_beside_every_group PASSED [ 88%]
+part4_dashboard/tests/test_prep_data.py::test_validation_has_both_avg_days_late_versions_with_clear_labels PASSED [ 92%]
+part4_dashboard/tests/test_prep_data.py::test_wrong_row_count_is_rejected PASSED [ 96%]
+part4_dashboard/tests/test_prep_data.py::test_bad_date_is_rejected PASSED [100%]
+
+============================= 26 passed in 1.52s ==============================

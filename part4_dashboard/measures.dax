@@ -1,0 +1,122 @@
+// measures.dax - one DAX measure per KPI, for Power BI Desktop.
+//
+// ASSUMPTIONS (change if your table is named differently):
+//   * The table is named Projects and holds the 17 columns of data.csv.
+//   * promised_ship and actual_ship are loaded as Date columns.
+//   * Ratios use SUM / SUM (weighted). Simple-average comparisons are at the bottom.
+//   * Percent measures return a fraction (0.1789 = 17.89 %). Format them as Percentage in Power BI.
+//
+// STATUS: RUN IN POWER BI DESKTOP 2.160 and compared with validation.csv by
+// check_powerbi_measures.ps1 (307 values: whole data set, bridge type, scope, customer type, each
+// project; 0 differences on the last run, see powerbi_validation_results.csv). One fix was needed
+// (COALESCE, explained below). Extra display measures and calculated columns used only for the
+// visuals are in measures_dashboard_extras.dax.
+
+
+// ---- KPI measures (weighted, SUM / SUM) -----------------------------------------
+
+// FIXED after the first run in Power BI Desktop: the numerator used to be BLANK (not 0) for a
+// group with no on-time project, so Pedestrian bowstring showed blank instead of 0.0 %
+// (validation.csv says 0.0). COALESCE( ..., 0 ) makes it 0.
+On-Time % =
+DIVIDE(
+    COALESCE(
+        CALCULATE(
+            COUNTROWS( Projects ),
+            FILTER( Projects, Projects[actual_ship] <= Projects[promised_ship] )
+        ),
+        0
+    ),
+    COUNTROWS( Projects )
+)
+
+Hours Variance % =
+DIVIDE(
+    SUM( Projects[actual_hours] ) - SUM( Projects[est_hours] ),
+    SUM( Projects[est_hours] )
+)
+
+Weight Variance % =
+DIVIDE(
+    SUM( Projects[actual_weight_lb] ) - SUM( Projects[est_weight_lb] ),
+    SUM( Projects[est_weight_lb] )
+)
+
+// Hours per ton: total actual hours / total tons (1 ton = 2000 lb)
+Fabrication Hours per Ton =
+DIVIDE(
+    SUM( Projects[actual_hours] ),
+    DIVIDE( SUM( Projects[actual_weight_lb] ), 2000 )
+)
+
+NCR Count =
+SUM( Projects[ncrs] )
+
+NCRs per Project =
+DIVIDE( [NCR Count], COUNTROWS( Projects ) )
+
+// ---- Average days late: TWO measures with DIFFERENT meanings. Never show one unlabelled. ----
+//
+// HEADLINE. Average over LATE shipments only (on-time projects are left out).
+// Whole portfolio: 118 days / 8 late shipments = 14.75 (matches validation.csv, metric avg_days_late).
+// AVERAGEX over an empty set gives BLANK, so a slice with no late shipment shows blank, not 0.
+Avg Days Late (late shipments only) =
+AVERAGEX(
+    FILTER( Projects, Projects[actual_ship] > Projects[promised_ship] ),
+    DATEDIFF( Projects[promised_ship], Projects[actual_ship], DAY )
+)
+
+// SECONDARY. Average over ALL projects (on-time projects count as 0 days).
+// Whole portfolio: 118 days / 16 projects = 7.375 (matches validation.csv, metric avg_days_late_all_projects).
+// This is always <= the headline, because on-time projects pull it down.
+Avg Days Late (all projects, on time = 0) =
+AVERAGEX(
+    Projects,
+    MAX( 0, DATEDIFF( Projects[promised_ship], Projects[actual_ship], DAY ) )
+)
+
+// Helper measures, so a visual can show the denominators next to the averages.
+// Project Count: n for the SECONDARY (all projects) version.
+Project Count =
+COUNTROWS( Projects )
+
+// Late Shipments Count: n for the HEADLINE version.
+// COALESCE( ..., 0 ): a group with no late shipment shows 0, not blank (same fix as On-Time %).
+Late Shipments Count =
+COALESCE(
+    COUNTROWS(
+        FILTER( Projects, Projects[actual_ship] > Projects[promised_ship] )
+    ),
+    0
+)
+
+// Extra: contract value of shipments that were late (0, not blank, when none were late)
+Contract USD on Late Shipments =
+COALESCE(
+    CALCULATE(
+        SUM( Projects[contract_usd] ),
+        FILTER( Projects, Projects[actual_ship] > Projects[promised_ship] )
+    ),
+    0
+)
+
+
+// ---- Simple-average comparison measures (average of project values) -----------------
+
+Hours Variance % (simple avg) =
+AVERAGEX(
+    Projects,
+    DIVIDE( Projects[actual_hours] - Projects[est_hours], Projects[est_hours] )
+)
+
+Weight Variance % (simple avg) =
+AVERAGEX(
+    Projects,
+    DIVIDE( Projects[actual_weight_lb] - Projects[est_weight_lb], Projects[est_weight_lb] )
+)
+
+Fabrication Hours per Ton (simple avg) =
+AVERAGEX(
+    Projects,
+    DIVIDE( Projects[actual_hours], Projects[actual_weight_lb] / 2000 )
+)

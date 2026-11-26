@@ -1,0 +1,6 @@
+change_id,change_type,topic,old_section,old_page,new_section,new_page,summary
+F1,changed,Fixture Surface Preparation,900.01,10,900.01,11,Changed: 'blast to SP 6' -> 'blast to SP 10'
+F2,added,Fixture Welding,,,900.02,12,Added section 900.02
+F3,removed,Fixture Storage,900.03,13,,,Removed section 900.03
+F4,changed,Fixture Paint,900.04,14,900.04,15,Changed: 'one coat' -> 'two coats'
+F5,changed,Fixture Inspection,900.05,16,900.05,17,Changed: 'three days' -> 'five days'

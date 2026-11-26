@@ -1,0 +1,81 @@
+// measures_dashboard_extras.dax - extra DAX that the dashboard pages need.
+//
+// measures.dax is NOT changed. This file only ADDS items that measures.dax does not have:
+//   * three calculated columns (they start with the word "column"), used for the
+//     early / on time / late chart and for the late-project table;
+//   * a few helper measures (totals shown on cards and chart pairs).
+// build_pbip.py reads measures.dax and this file, and writes both into the Power BI project.
+//
+// Same assumptions as measures.dax: the table is named Projects, promised_ship and
+// actual_ship are Date columns, and 1 ton = 2000 lb.
+// Whole-portfolio values were recomputed from data.csv by prep_data.py (see validation.csv).
+
+
+// ---- Calculated columns ---------------------------------------------------------------
+
+// Calendar days late, 0 when the shipment was on time or early (same rule as prep_data.py).
+column days_late =
+MAX( 0, DATEDIFF( Projects[promised_ship], Projects[actual_ship], DAY ) )
+
+// Early = shipped before the promised date; On time = shipped exactly on it; Late = after it.
+// "On-Time %" in measures.dax counts Early and On time together (actual <= promised).
+column ship_status =
+IF(
+    Projects[actual_ship] < Projects[promised_ship], "Early",
+    IF( Projects[actual_ship] = Projects[promised_ship], "On time", "Late" )
+)
+
+// Sort helper so the chart shows Early, On time, Late in that order.
+// It is computed from the dates, not from ship_status: Power BI rejects a column that is
+// sorted by a column which depends on it (circular dependency, found when first opened).
+column ship_status_order =
+IF(
+    Projects[actual_ship] < Projects[promised_ship], 1,
+    IF( Projects[actual_ship] = Projects[promised_ship], 2, 3 )
+)
+
+
+// ---- Helper measures ------------------------------------------------------------------
+
+// Number of projects shipped on or before the promised date (the numerator of On-Time %).
+// COALESCE( ..., 0 ): a group with no on-time project shows 0, not blank.
+On-Time Count =
+COALESCE(
+    COUNTROWS(
+        FILTER( Projects, Projects[actual_ship] <= Projects[promised_ship] )
+    ),
+    0
+)
+
+Estimated Hours =
+SUM( Projects[est_hours] )
+
+Actual Hours =
+SUM( Projects[actual_hours] )
+
+// Weights are shown in thousands of lb. The scaling is done here in DAX, not in a format string:
+// a format string such as #,0.0, did not scale in Power BI Desktop on a PC with Indian regional
+// settings, where it also grouped digits as 18,89,700. Values below 10,000 print the same everywhere.
+Estimated Weight (thousand lb) =
+DIVIDE( SUM( Projects[est_weight_lb] ), 1000 )
+
+Actual Weight (thousand lb) =
+DIVIDE( SUM( Projects[actual_weight_lb] ), 1000 )
+
+// Actual tons (1 ton = 2000 lb), the denominator of Fabrication Hours per Ton.
+Actual Tons =
+DIVIDE( SUM( Projects[actual_weight_lb] ), 2000 )
+
+Total Contract USD =
+SUM( Projects[contract_usd] )
+
+// Contract values in thousands of USD, for cards and tables (same reason as the weights above).
+Total Contract USD (thousand) =
+DIVIDE( SUM( Projects[contract_usd] ), 1000 )
+
+Contract USD on Late Shipments (thousand) =
+DIVIDE( [Contract USD on Late Shipments], 1000 )
+
+// Share of all contract value (in the current filter) that sits on late shipments.
+Late Contract Share =
+DIVIDE( [Contract USD on Late Shipments], [Total Contract USD] )

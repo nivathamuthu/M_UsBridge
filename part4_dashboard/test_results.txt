@@ -1,6 +1,5 @@
 ============================= test session starts =============================
 platform win32 -- Python 3.14.3, pytest-9.2.0, pluggy-1.7.0 -- D:\GitHub\US_Bridge\M_USBridge_Exercise\.venv\Scripts\python.exe
-cachedir: .pytest_cache
 rootdir: D:\GitHub\US_Bridge\M_USBridge_Exercise
 plugins: anyio-4.16.0
 collecting ... collected 26 items
@@ -32,4 +31,4 @@ part4_dashboard/tests/test_prep_data.py::test_validation_has_both_avg_days_late_
 part4_dashboard/tests/test_prep_data.py::test_wrong_row_count_is_rejected PASSED [ 96%]
 part4_dashboard/tests/test_prep_data.py::test_bad_date_is_rejected PASSED [100%]
 
-============================= 26 passed in 1.52s ==============================
+============================= 26 passed in 1.30s ==============================

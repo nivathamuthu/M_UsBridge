@@ -31,6 +31,7 @@ from parse import OLD, NEW   # noqa: E402
 
 CHANGES_COLUMNS = ["change_id", "change_type", "topic", "old_section", "old_page", "new_section", "new_page", "summary"]
 CHANGE_TYPES = ("added", "removed", "changed")
+VERIFICATION_CSV = parse.PART1 / "eval" / "other_items_verification.csv"
 
 # ---- thresholds. All of them are JUDGEMENT values, set before looking at any gold question (see the README) ----
 ITEM_TITLE_SIM = 0.80      # two Items are 'the same Item' for cross-Item pairing when their titles are this similar
@@ -639,12 +640,43 @@ def rank_and_number(rows, prefix):
     return rows
 
 
-def run(index=None):
+def load_other_verification(path=None):
+    """{other_id: audit row} from eval/other_items_verification.csv, or {} if absent."""
+    path = Path(path) if path is not None else VERIFICATION_CSV
+    if not path.exists():
+        return {}
+    with open(path, encoding="utf-8", newline="") as f:
+        return {row["other_id"]: row for row in csv.DictReader(f)}
+
+
+def curate_verified_other_rows(other_rows, verification_path=VERIFICATION_CSV):
+    """Keep ONLY rows verified as meaningful changes in other_items_verification.csv, preserving audit trace."""
+    audit = load_other_verification(verification_path)
+    if not audit:
+        return []
+    kept = []
+    for row in other_rows:
+        rec = audit.get(row["change_id"])
+        if not rec or rec["verdict"] != "KEEP":
+            continue
+        merged_row = dict(row)
+        merged_row["source_id"] = row["change_id"]
+        # O008 had a broken trailing 6-word fragment from 2019 duplicate 'Nos.' line; clean the merged copy in changes.csv
+        # while keeping changes_other_items.csv intact as the raw supplementary audit file.
+        if row["change_id"] == "O008" and merged_row.get("old_text", "").endswith(" Splice Nos. 14 and 18 (Nos."):
+            merged_row["old_text"] = merged_row["old_text"].removesuffix(" Splice Nos. 14 and 18 (Nos.")
+            merged_row["summary"] = merged_row["summary"].replace("Removed block of 6 sentences", "Removed block of 5 sentences")
+        kept.append(merged_row)
+    return kept
+
+
+def run(index=None, verification_path=VERIFICATION_CSV):
     """Returns a dict with the rows, alignment groups, wording rows and counts.
 
-    Sections of all compared Items are aligned and compared (so that text moved between Items is still seen). The rows
-    are then split: `rows` = STEEL_SCOPE rows (changes.csv, ids C001...), `other_rows` = every other Item
-    (changes_other_items.csv, ids O001...)."""
+    Sections of all compared Items are aligned and compared (so that text moved between Items is still seen).
+    `steel_rows` (33 preserved STEEL_SCOPE rows, C001-C033) + verified meaningful `other_rows` (curated via
+    other_items_verification.csv, numbered C034+) form `rows` (changes.csv). All 226 uncurated non-steel rows remain
+    in `other_rows` (changes_other_items.csv, O001-O226) as a supplementary audit file."""
     index = index or parse.load_index()
     scope = scope_discovery.choose_scope(index)[0]
     old_all = [s for s in index["sections"][OLD] if scope_discovery.in_scope(s, scope)]
@@ -663,16 +695,21 @@ def run(index=None):
     new_by_id = {s["section_id"]: s for s in new_all}
     steel_old = {sid for sid, s in old_by_id.items() if scope_discovery.in_steel_scope(s)}
     steel_new = {sid for sid, s in new_by_id.items() if scope_discovery.in_steel_scope(s)}
-    rows, other_rows = [], []
+    steel_rows, other_rows = [], []
     for r in all_rows:
         old_in, new_in = r["old_section"] in steel_old, r["new_section"] in steel_new
         r["item"] = item_of(r, old_by_id, new_by_id)
         if old_in != new_in and r["old_section"] and r["new_section"]:
             stats["rows_crossing_the_scope_edge"] += 1      # one side inside STEEL_SCOPE, the other outside
-        (rows if (old_in or new_in) else other_rows).append(r)
-    rank_and_number(rows, "C")
+        (steel_rows if (old_in or new_in) else other_rows).append(r)
+    rank_and_number(steel_rows, "C")
     rank_and_number(other_rows, "O")
-    return {"rows": rows, "other_rows": other_rows, "groups": groups, "wording": wording_rows, "stats": stats,
+    verified_other = curate_verified_other_rows(other_rows, verification_path)
+    for idx, row in enumerate(verified_other, start=len(steel_rows) + 1):
+        row["change_id"] = f"C{idx:03d}"
+    rows = steel_rows + verified_other
+    return {"rows": rows, "steel_rows": steel_rows, "verified_other_rows": verified_other,
+            "other_rows": other_rows, "groups": groups, "wording": wording_rows, "stats": stats,
             "scope": scope, "old_sections": old_all, "new_sections": new_all}
 
 
@@ -743,9 +780,13 @@ def counts(result):
     methods = Counter(g["method"] for g in result["groups"])
     types = Counter(r["change_type"] for r in result["rows"])
     kinds = Counter(sentence_kind(r) for r in result["rows"] if r["method"] == "sentence")
+    steel_n = len(result.get("steel_rows", result["rows"]))
+    merged_other_n = len(result.get("verified_other_rows", []))
+    excluded_n = len(result["other_rows"]) - merged_other_n
     return {"sections_old": len(result["old_sections"]), "sections_new": len(result["new_sections"]),
             "aligned_pairs": sum(1 for g in result["groups"] if g["old"] and g["new"]), "methods": dict(methods),
-            "rows": len(result["rows"]), "types": dict(types), "sentence_kinds": dict(kinds),
+            "rows": len(result["rows"]), "steel_rows": steel_n, "merged_other_rows": merged_other_n,
+            "excluded_other_rows": excluded_n, "types": dict(types), "sentence_kinds": dict(kinds),
             "other_rows": len(result["other_rows"]),
             "other_types": dict(Counter(r["change_type"] for r in result["other_rows"])),
             "rows_per_item": dict(sorted(Counter(r["item"] for r in result["rows"]).items())),
@@ -765,8 +806,12 @@ def render_summary(result):
                       f"- Sections compared: {c['sections_old']} (2019 edition), {c['sections_new']} (2023 edition)",
                       f"- Aligned groups (an old and a new side): {c['aligned_pairs']}",
                       f"- Alignment methods: {c['methods']}",
-                      f"- Rows in changes.csv (STEEL_SCOPE only): {c['rows']} {c['types']}; per Item {c['rows_per_item']}",
-                      f"- Rows in changes_other_items.csv (all other compared Items): {c['other_rows']} {c['other_types']}; per Item {c['other_rows_per_item']}",
+                      f"- Rows in changes.csv (verified meaningful changes): {c['rows']} "
+                      f"({c['steel_rows']} preserved STEEL_SCOPE C001-C033 + {c['merged_other_rows']} verified other-Item changes); "
+                      f"{c['types']}; per Item {c['rows_per_item']}",
+                      f"- Rows in changes_other_items.csv (supplementary audit file): {c['other_rows']} {c['other_types']}; "
+                      f"per Item {c['other_rows_per_item']} ({c['merged_other_rows']} verified & merged into changes.csv; "
+                      f"{c['excluded_other_rows']} excluded per eval/other_items_verification.csv)",
                       f"- Of the 'changed' rows: {c['sentence_kinds']}",
                       f"- Rows in wording_only_review.csv: {c['wording_only_rows']}",
                       f"- Other counters: {c['stats']}", ""])

@@ -4,8 +4,8 @@
 - Sections compared: 280 (2019 edition), 288 (2023 edition)
 - Aligned groups (an old and a new side): 273
 - Alignment methods: {'title': 270, 'text': 1, 'title+item': 2, 'orphan': 21, 'moved': 1}
-- Rows in changes.csv (STEEL_SCOPE only): 33 {'changed': 33}; per Item {'513': 8, '514': 24, '711': 1}
-- Rows in changes_other_items.csv (all other compared Items): 226 {'changed': 205, 'added': 14, 'removed': 7}; per Item {'501': 8, '509': 48, '512': 15, '515': 15, '516': 9, '602': 4, '611': 67, '706': 4, '707': 11, '709': 12, '710': 7, '725': 8, '730': 1, '732': 17}
-- Of the 'changed' rows: {'Added block': 5, 'Changed': 20, 'Removed block': 1, 'Removed sentence': 1, 'Added sentence': 6}
+- Rows in changes.csv (verified meaningful changes): 179 (33 preserved STEEL_SCOPE C001-C033 + 146 verified other-Item changes); {'changed': 158, 'added': 14, 'removed': 7}; per Item {'501': 6, '509': 29, '512': 10, '513': 8, '514': 24, '515': 15, '516': 7, '602': 3, '611': 39, '706': 1, '707': 7, '709': 10, '710': 1, '711': 1, '725': 6, '730': 1, '732': 11}
+- Rows in changes_other_items.csv (supplementary audit file): 226 {'changed': 205, 'added': 14, 'removed': 7}; per Item {'501': 8, '509': 48, '512': 15, '515': 15, '516': 9, '602': 4, '611': 67, '706': 4, '707': 11, '709': 12, '710': 7, '725': 8, '730': 1, '732': 17} (146 verified & merged into changes.csv; 80 excluded per eval/other_items_verification.csv)
+- Of the 'changed' rows: {'Added block': 19, 'Changed': 65, 'Removed block': 9, 'Removed sentence': 23, 'Added sentence': 42}
 - Rows in wording_only_review.csv: 30
 - Other counters: {'identical_text': 171, 'sentences_equal': 2578, 'fragments_ignored': 29, 'formatting_only': 17, 'sentence_moved': 113, 'cross_reference_only': 6, 'wording_only': 24, 'paired_only_removed_and_added': 2, 'paired_same_position_and_opening': 2, 'orphan_moved': 1, 'rows_before_merge': 404, 'fragments_merged': 145}

@@ -50,7 +50,9 @@ def ask_tab(data):
 
 def compare_tab(data):
     rows = data["changes"]
-    st.write(f"{len(rows)} changes between the 2019 and 2023 editions in STEEL_SCOPE (Items 513, 514 and the steel parts of 711; changes.csv). Select a row to see the old and new text.")
+    other_n = max(len(rows) - 33, 0)
+    st.write(f"{len(rows)} verified changes between the 2019 and 2023 editions (33 preserved STEEL_SCOPE rows + "
+             f"{other_n} verified other-Item changes; changes.csv). Select a row to see the old and new text.")
     left, right = st.columns(2)
     types = left.multiselect("Change type", ["added", "removed", "changed"], default=[])
     topic = right.selectbox("Topic", [view.ALL] + view.topics(rows))

@@ -176,14 +176,22 @@ Checks: best BM25 chunk score 23.16 (threshold 8.0); the quotes cover 100% of th
 
 **What changed about coating, galvanizing, or surface preparation between the two editions?**
 
-Answered from the rows of `changes.csv` (the comparison of the 2019 and 2023 editions, STEEL_SCOPE rows only: Items 513 and 514 and the structural-steel parts of Item 711; the other Items are in `changes_other_items.csv` and are not used here), not from retrieval. Rows about coating, galvanizing or surface preparation (keywords: coat, galvaniz, surface prep, paint, blast): 18; verified (their text is inside the cited section and on the cited PDF page of each edition): 18.
+Answered from the verified rows of `changes.csv` (179 curated rows across the compared specifications: 33 preserved STEEL_SCOPE rows plus 146 PDF-verified meaningful rows merged from `changes_other_items.csv`, excluding formatting-only, artifact, wording-only, and incorrect pairings; `changes_other_items.csv` is retained as a supplementary audit file), not from retrieval. Rows about coating, galvanizing or surface preparation (keywords: coat, galvaniz, surface prep, paint, blast): 49; verified (their text is inside the cited section and on the cited PDF page of each edition): 49.
 
 Verified rows per Item (the answer lists the first 3 of each Item; rows whose section title names the topic come first, then the heaviest change first; all rows are in `changes.csv`):
 
 | Item | Title | Rows |
 |---|---|---|
 | 514 | Painting of Structural Steel | 17 |
+| 509 | Concrete Reinforcement | 12 |
+| 709 | Reinforcing Steel | 7 |
+| 516 | Expansion and Contraction Joints Joint Sealers and Bearing Devices | 5 |
+| 707 | Steel, Aluminum, and Plastic Pipe | 2 |
+| 725 | Highway Lighting Materials | 2 |
+| 512 | Treating Concrete | 1 |
 | 513 | Structural Steel Members | 1 |
+| 515 | Prestressed Concrete Bridge Members | 1 |
+| 732 | Traffic Signal Material | 1 |
 
 ### Item 514 Painting of Structural Steel
 
@@ -197,11 +205,83 @@ Verified rows per Item (the answer lists the first 3 of each Item; rows whose se
   - Old: (2019 edition, Section 514.04, p. 358) "The training shall be adequate to ensure that the quality control specialist is able to use all the testing equipment and understands the requirements"
   - New: (2023 edition: not present)
 
+### Item 509 Concrete Reinforcement
+
+- **C038** (removed) *Epoxy Coated Reinforcing Steel*: Removed section: 'Epoxy Coated Reinforcing Steel. Use plastic coated or epoxy coated bar supports and tie wires to protect the epoxy coating from physical damage, as ...'
+  - Old: (2019 edition, Section 509.09, p. 308) "Epoxy Coated Reinforcing Steel. Use plastic coated or epoxy coated bar supports and tie wires to protect the epoxy coating from physical damage, as"
+  - New: (2023 edition: not present)
+- **C047** (added) *Epoxy Coated Steel Reinforcement*: Added section: 'Epoxy Coated Steel Reinforcement. Use bar supports and reinforcement ties that prevent electrical coupling between mats. Carefully handle and install bars to avoid coating ...'
+  - Old: (2019 edition: not present)
+  - New: (2023 edition, Section 509.10, p. 342) "Epoxy Coated Steel Reinforcement. Use bar supports and reinforcement ties that prevent electrical coupling between mats. Carefully handle and install bars to avoid coating"
+- **C056** (added) *Galvanized Steel Reinforcement*: Added section: 'Galvanized Steel Reinforcement. Use bar supports and reinforcement ties that prevent electrical coupling between mats. Carefully handle and install bars to avoid coating damage ...'
+  - Old: (2019 edition: not present)
+  - New: (2023 edition, Section 509.12, p. 342) "Galvanized Steel Reinforcement. Use bar supports and reinforcement ties that prevent electrical coupling between mats. Carefully handle and install bars to avoid coating damage"
+
+### Item 709 Reinforcing Steel
+
+- **C037** (added) *Galvanized Steel Reinforcement*: Added section: 'Galvanized Steel Reinforcement. Provide galvanized steel reinforcement in accordance with ASTM A767, Class 1 or ASTM A1094. Galvanized steel reinforcement may be provided as ...'
+  - Old: (2019 edition: not present)
+  - New: (2023 edition, Section 709.16, p. 815) "Galvanized Steel Reinforcement. Provide galvanized steel reinforcement in accordance with ASTM A767, Class 1 or ASTM A1094. Galvanized steel reinforcement may be provided as"
+- **C049** (removed) *Galvanized Reinforcing Steel Option for Bridge Structure Spirals*: Removed section: 'Galvanized Reinforcing Steel Option for Bridge Structure Spirals. As an option to 709.00 provide galvanized reinforcing steel for the spiral bars only in round ...'
+  - Old: (2019 edition, Section 709.16, p. 745) "Galvanized Reinforcing Steel Option for Bridge Structure Spirals. As an option to 709.00 provide galvanized reinforcing steel for the spiral bars only in round"
+  - New: (2023 edition: not present)
+- **C089** (changed) *Epoxy Coated Reinforcing Steel*: Changed: 'Sampling for testing requires three 30-inch (1 m) samples for' -> '12.1 Random sampling for ODOT's QA testing requires three 30-inch samples for'; 'bar size, for each coating lot, and for each heat of steel reinforcing bars.' -> 'each bar size delivered to ODOT projects.'
+  - Old: (2019 edition, Section 709.00, p. 743) "Sampling for testing requires three 30-inch (1 m) samples for"
+  - New: (2023 edition, Section 709.00, p. 813) "12.1 Random sampling for ODOT's QA testing requires three 30-inch samples for"
+
+### Item 516 Expansion and Contraction Joints Joint Sealers and Bearing Devices
+
+- **C107** (changed) *Coating*: Removed sentence: 'Coat exposed steel bearings according to Items 513 and 514 that are to be attached to structural steel.'
+  - Old: (2019 edition, Section 516.03, p. 389) "Coat exposed steel bearings according to Items 513 and 514 that are to be attached to structural steel."
+  - New: (2023 edition: not present)
+- **C122** (changed) *Coating*: Added sentence: 'Coat exposed steel bearings attached to structural steel to match the coating of the adjoining structural steel.'
+  - Old: (2019 edition, Section 516.03, p. 389)
+  - New: (2023 edition, Section 516.03, p. 437) "Coat exposed steel bearings attached to structural steel to match the coating of the adjoining structural steel."
+- **C148** (changed) *Coating*: Changed: 'Galvanize bearings according to 711.02 that' -> 'Metallize bearings with 100 percent zinc wire or galvanize bearings'
+  - Old: (2019 edition, Section 516.03, p. 389) "Galvanize bearings according to 711.02 that"
+  - New: (2023 edition, Section 516.03, p. 437) "Metallize bearings with 100 percent zinc wire or galvanize bearings"
+
+### Item 707 Steel, Aluminum, and Plastic Pipe
+
+- **C086** (changed) *Polymer-Precoated Corrugated Steel Spiral Rib Conduits*: Changed: '1.63 54 0.109 1350 2.77 60 0.109 1500 2.77 66 0.109' -> '1.63 54 0.079 1350 2.01 60 0.079 1500 2.01 66 0.109'
+  - Old: (2019 edition, Section 707.11, p. 728) "1.63 54 0.109 1350 2.77 60 0.109 1500 2.77 66 0.109"
+  - New: (2023 edition, Section 707.11, p. 796) "1.63 54 0.079 1350 2.01 60 0.079 1500 2.01 66 0.109"
+- **C144** (changed) *Metallic Coated Corrugated Steel Conduits and Underdrains*: Changed: '0.064 57 × 38 0.109 54 0.109 64 × 43 0.109 60 0.109' -> '0.064 57 × 38 0.109 54 0.079 64 × 43 0.109 60 0.109'; '1440 × 970 2.77 1350 2.77 1620 × 1100 2.77 1500' -> '1440 × 970 2.77 1350 2.01 1620 × 1100 2.77 1500'
+  - Old: (2019 edition, Section 707.01, p. 724) "0.064 57 × 38 0.109 54 0.109 64 × 43 0.109 60 0.109"
+  - New: (2023 edition, Section 707.01, p. 791) "0.064 57 × 38 0.109 54 0.079 64 × 43 0.109 60 0.109"
+
+### Item 725 Highway Lighting Materials
+
+- **C132** (changed) *Luminaire Supports*: Changed: 'diameter of at least 20 times the cable diameter for galvanized cable and 25 times' -> 'has a tread diameter of 25 times the cable diameter'; 'for stainless steel cable, that the groove' -> 'diameter for stainless steel, that the groove for'
+  - Old: (2019 edition, Section 725.21, p. 782) "diameter of at least 20 times the cable diameter for galvanized cable and 25 times"
+  - New: (2023 edition, Section 725.21, p. 857) "has a tread diameter of 25 times the cable diameter"
+- **C163** (changed) *Luminaire Supports*: Changed: 'wire rope for this purposed is 3/16 inch (5' -> 'wire rope for this purpose is 3/16 inch (5'; 'minimum diameter and either galvanized steel hoisting cable or aircraft grade' -> 'mm) minimum diameter aircraft grade stainless'
+  - Old: (2019 edition, Section 725.21, p. 781) "wire rope for this purposed is 3/16 inch (5"
+  - New: (2023 edition, Section 725.21, p. 856) "wire rope for this purpose is 3/16 inch (5"
+
+### Item 512 Treating Concrete
+
+- **C110** (changed) *Treating Concrete - Basis of Payment*: Changed: 'Coatings from Concrete (Square Meter) Surfaces' -> 'Meter) Surfaces 512 Linear Feet or Removal of Existing Pavement Marking Square Foot (Meter or Square Meter), or Each'
+  - Old: (2019 edition, Section 512.10, p. 341) "Coatings from Concrete (Square Meter) Surfaces"
+  - New: (2023 edition, Section 512.10, p. 380) "Meter) Surfaces 512 Linear Feet or Removal of Existing Pavement Marking Square Foot (Meter or Square Meter), or Each"
+
 ### Item 513 Structural Steel Members
 
 - **C028** (changed) *Cleaning ASTM A 709/A 709M, Grade 50W (345W) Steel*: Changed: 'unpainted Grade 50W material to SSPC-SP 6, commercial' -> '50W material and main members requiring galvanized coating to SSPC-SP'
   - Old: (2019 edition, Section 513.28, p. 356) "unpainted Grade 50W material to SSPC-SP 6, commercial"
   - New: (2023 edition, Section 513.28, p. 398) "50W material and main members requiring galvanized coating to SSPC-SP"
+
+### Item 515 Prestressed Concrete Bridge Members
+
+- **C085** (changed) *Prestressed Concrete Bridge Members - Shop Drawings*: Added block of 2 sentences (PDF page 426): 'All steel hardware to be incorporated into the prestressed member and added after Contract Sale shall be galvanized according to 711.02; and meet clearances ...'
+  - Old: (2019 edition, Section 515.06, p. 379)
+  - New: (2023 edition, Section 515.06, p. 426) "All steel hardware to be incorporated into the prestressed member and added after Contract Sale shall be galvanized according to 711.02; and meet clearances"
+
+### Item 732 Traffic Signal Material
+
+- **C124** (changed) *Vehicular Signal Heads, Conventional*: Removed sentence: 'For polycarbonate signal heads, obtain proper exterior colors by use of colored plastic rather than painting.'
+  - Old: (2019 edition, Section 732.01, p. 793) "For polycarbonate signal heads, obtain proper exterior colors by use of colored plastic rather than painting."
+  - New: (2023 edition: not present)
 
 Rows that matched but failed verification: 0.
 

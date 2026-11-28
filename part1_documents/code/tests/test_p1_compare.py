@@ -194,15 +194,16 @@ def test_gold_set_is_valid_and_every_gold_phrase_is_on_its_page(sections):
 
 
 def test_the_by_eye_sheet_lists_every_steel_row_once(changes, details):
+    steel_changes = [r for r in changes if _item(r) in ("513", "514", "711")]
     text = evaluate.render_verification(changes, details)
     assert text == evaluate.render_verification(list(reversed(changes)), details)          # fixed order
-    for r in changes:
+    for r in steel_changes:
         assert text.count(f" - {r['change_id']} (") == 1, r["change_id"]
     sheet = (evaluate.EVAL_DIR / "steel_rows_to_verify.md").read_text(encoding="utf-8")
-    assert all(f" - {r['change_id']} (" in sheet for r in changes)
+    assert all(f" - {r['change_id']} (" in sheet for r in steel_changes)
 
 
-# ---- the split of changes.csv into STEEL_SCOPE rows and other Items -------------------------------------------
+# ---- preservation of 33 STEEL_SCOPE rows, curated merge into changes.csv, and supplementary audit files ----
 
 def _item(row):
     return (row["new_section"] or row["old_section"])[:3]
@@ -213,11 +214,31 @@ def test_changes_other_items_csv_has_the_same_exact_columns():
         assert next(csv.reader(f)) == EXPECTED_COLUMNS
 
 
-def test_changes_csv_holds_steel_scope_rows_only(changes, sections):
+def test_other_items_verification_covers_all_226_audit_rows():
+    others = compare.read_other_changes()
+    audit = compare.load_other_verification()
+    assert len(others) == 226
+    assert set(audit) == {r["change_id"] for r in others}
+    assert sum(1 for v in audit.values() if v["verdict"] == "KEEP") == 146
+    assert sum(1 for v in audit.values() if v["verdict"] == "EXCLUDE") == 80
+    # Specific questionable pairings & artifacts must be marked EXCLUDE
+    for bad_id in ("O003", "O034", "O060", "O070", "O082", "O094", "O169", "O199", "O200", "O209", "O216", "O220"):
+        assert audit[bad_id]["verdict"] == "EXCLUDE", bad_id
+
+
+def test_changes_csv_preserves_33_steel_rows_and_merges_only_verified_other_items(changes, sections):
     steel = {e: {sid for sid, s in sections[e].items() if scope_discovery.in_steel_scope(s)} for e in sections}
-    assert {_item(r) for r in changes} <= {"513", "514", "711"}
-    for r in changes:
-        assert r["old_section"] in steel[parse.OLD] or r["new_section"] in steel[parse.NEW], r["change_id"]
+    steel_rows = [r for r in changes if r["old_section"] in steel[parse.OLD] or r["new_section"] in steel[parse.NEW]]
+    assert len(steel_rows) == 33
+    assert [r["change_id"] for r in steel_rows] == [f"C{i:03d}" for i in range(1, 34)]
+    assert len(changes) == 33 + 146
+    # Excluded bad pairings and formatting/dot-leader artifacts must NOT appear in changes.csv
+    summaries = " ".join(r["summary"] for r in changes)
+    assert "TABLE 509.05-1M" not in summaries
+    assert "Ductile iron pipe (sanitary)" not in summaries
+    assert "70113" not in summaries
+    assert "Splice Nos. 14 and 18 (Nos." not in summaries
+    assert not any(r["old_section"] == "710.12" or r["new_section"] == "710.12" for r in changes)
 
 
 def test_no_steel_scope_row_is_in_the_other_items_file(sections):
@@ -241,13 +262,13 @@ def test_wording_only_review_is_still_written_for_all_compared_items():
         assert len(list(csv.DictReader(f))) >= 1
 
 
-def test_q3_is_built_from_steel_scope_rows_only(changes, details):
+def test_q3_is_built_from_verified_changes_csv_rows(changes, details):
     rows = questions.q3_rows(changes, details)
-    assert rows and {_item(r) for r in rows} <= {"513", "514", "711"}
+    assert rows and {"513", "514"} <= {_item(r) for r in rows}
     answers = (parse.OUT_DIR / "answers.md").read_text(encoding="utf-8")
     q3 = answers.split("## Question 3")[1].split("## Question 4")[0]
-    assert "STEEL_SCOPE rows only" in q3
-    assert not any(f"### Item {item} " in q3 for item in ("509", "602", "611", "732"))
+    assert "changes.csv" in q3 and "supplementary audit file" in q3
+    assert "### Item 514 " in q3 and "### Item 509 " in q3
 
 
 # ---- merging fragments of one block (synthetic rows, no PDF) ---------------------------------------------------

@@ -127,10 +127,18 @@ Reading: with the unknown-word guard on, the question is refused for the word it
 
 All unanswerable questions have 0 occurrences of their key words in both PDFs.
 
-## 6. changes.csv (STEEL_SCOPE) and changes_other_items.csv
+## 6. changes.csv (curated meaningful changes) and changes_other_items.csv
 
-- `changes.csv` holds STEEL_SCOPE rows only (Items 513, 514 and the steel parts of 711): **33 rows** (Item 513: 8, Item 514: 24, Item 711: 1). Every row's old/new evidence text re-checked against the cited section and the raw PDF page: **33/33 verified**. (By construction: this proves the quoted text and page exist, not that the row is a real change.)
-- `changes_other_items.csv` holds the other compared Items (same 8 columns): **226 rows** (501: 8, 509: 48, 512: 15, 515: 15, 516: 9, 602: 4, 611: 67, 706: 4, 707: 11, 709: 12, 710: 7, 725: 8, 730: 1, 732: 17), **226/226 verified** the same way. These rows are not used in Question 3 and are not part of the steel hand check.
+- `changes.csv` holds **179 rows** (Item 501: 6, Item 509: 29, Item 512: 10, Item 513: 8, Item 514: 24, Item 515: 15, Item 516: 7, Item 602: 3, Item 611: 39, Item 706: 1, Item 707: 7, Item 709: 10, Item 710: 1, Item 711: 1, Item 725: 6, Item 730: 1, Item 732: 11). Every row's old/new evidence text re-checked against the cited section and the raw PDF page: **179/179 verified**. (Text/page existence is checked by construction; semantic validity is covered below.)
+- `changes_other_items.csv` is retained intact as the supplementary audit file (**226 rows**: 501: 8, 509: 48, 512: 15, 515: 15, 516: 9, 602: 4, 611: 67, 706: 4, 707: 11, 709: 12, 710: 7, 725: 8, 730: 1, 732: 17), **226/226 verified** for text/page existence.
+- **Source-PDF verification of `changes_other_items.csv` (`eval/other_items_verification.csv` / `.md`):** all **226/226** rows (`O001`–`O226`) were checked against the 2019 and 2023 PDFs. **146 verified meaningful changes** were merged into `changes.csv` (`C034`–`C179`, giving `33` preserved `STEEL_SCOPE` + `146` verified other-Item changes = **179 rows**). **80 entries were excluded** from `changes.csv`:
+  - Dot-leader table wrap / spec-shift / merge artifacts (`EXCLUDED_TABLE_ARTIFACT`): **28** (25 `611.02` dot-leader line-shift misattributions plus `O070` `509.08`, `O209` `516.04`, `O220` `512.02`)
+  - Formatting, punctuation, typo, metric-only, or line-wrap only (`EXCLUDED_FORMATTING_ONLY`): **24**
+  - Purely editorial wording / terminology alignment (`EXCLUDED_WORDING_ONLY`): **20**
+  - Incorrect pairings (`EXCLUDED_INCORRECT_PAIRING`): **4** (includes `O003` `509.05` metric table vs. `'Weight applies to steel only.'`, `sim=0.013`; and `O034`/`O060`/`O204` in `710.12`)
+  - Broken or misleading fragments (`EXCLUDED_QUESTIONABLE_FRAGMENT`): **4** (`O082`, `O094`, `O123`, `O178`; and `O008` in `changes.csv` had its trailing `'Splice Nos. 14 and 18 (Nos.'` fragment trimmed cleanly)
+- **Source-PDF audit of preserved `STEEL_SCOPE` rows (`C001`–`C033`, 33 rows):** all 33 rows are preserved per submission instructions. Direct PDF check confirmed 29 clear substantive engineering/QC/procedural changes (`513.15, 513.19, 513.20, 513.24, 513.28, 514.04, 514.06, 514.10, 514.13, 514.17, 514.21`) and 4 borderline/layout/unit entries (`C005` removed metric `TABLE 513.20-2M`, `C023` dropped metric `(40 to 90 um)` only, `C025` captured repeated table column-header text on 2019 p.360, `C033` updated `AASHTO/AWS` to `AWS D1.5`). Formal human engineer sign-off in `eval/steel_rows_to_verify.md` remains pending.
+- `wording_only_review.csv` (30 near-miss wording/cross-reference pairs across all compared Items) is preserved.
 - Rows were merged where one block of text was removed or added as several sentences in a row (see compare.py `merge_runs`); the row keeps the first sentence as its verifiable evidence.
 
 ### Known-change spot checks (6/6 pass)
@@ -171,12 +179,12 @@ Six changes found by reading both PDFs. For each, the text is first confirmed on
 
 Section 513.02 'Fabricator Approval Procedure' is NOT new in 2023: it is already in the 2019 edition on PDF page 342 (and on page 382 in 2023). Its text is identical in the two editions.
 
-### Accuracy of changes.csv rows (needs a human)
+### Accuracy of changes.csv rows (audit & human sign-off)
 
 | Measure | Result |
 |---|---|
-| Precision of changes.csv (all 33 STEEL_SCOPE rows, `eval/steel_rows_to_verify.md`) | Pending manual verification |
-| Formatting-only false positives among the 33 rows | Pending manual verification |
+| Precision of `changes.csv` (33 preserved `STEEL_SCOPE` rows `eval/steel_rows_to_verify.md`) | Pending manual verification (human sign-off) |
+| Verification of non-steel `changes_other_items.csv` entries merged into `changes.csv` (`eval/other_items_verification.md`) | 146/226 verified meaningful & merged; 80/226 excluded after PDF audit |
 | Recall of changes against a hand-confirmed gold list of changes | Pending manual verification (no such list exists yet; the spot checks above are only 6 examples) |
 
 ## 7. Not run
@@ -186,6 +194,6 @@ Section 513.02 'Fabricator Approval Procedure' is NOT new in 2023: it is already
 
 ## 8. Pending manual verification
 
-- Hand check of all 33 rows of changes.csv in `eval/steel_rows_to_verify.md` (tick one box per row, fill in the result table). The AI-checked sample of 25 rows of the earlier 408-row `changes.csv` no longer applies to these rows (its totals are noted in `eval/change_verification_previous_408_rows.md`; its per-row detail was lost).
+- Human bridge-engineer sign-off on the 33 `STEEL_SCOPE` rows in `eval/steel_rows_to_verify.md` (tick one box per row, fill in the result table).
 - Spot check of 10 gold items against the PDFs (open the PDF at the gold page and look for the gold phrase).
 - A hand-confirmed list of gold changes, if recall of changes is to be reported.

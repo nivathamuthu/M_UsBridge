@@ -1,6 +1,5 @@
 ============================= test session starts =============================
 platform win32 -- Python 3.14.3, pytest-9.2.0, pluggy-1.7.0 -- D:\GitHub\US_Bridge\M_USBridge_Exercise\.venv\Scripts\python.exe
-cachedir: .pytest_cache
 rootdir: D:\GitHub\US_Bridge\M_USBridge_Exercise
 plugins: anyio-4.16.0
 collecting ... collected 20 items
@@ -26,4 +25,4 @@ part3_sharepoint/tests/test_part3.py::test_file_row_keeps_missing_columns_empty_
 part3_sharepoint/tests/test_part3.py::test_find_library_id_matches_by_name_and_lists_names_when_missing PASSED [ 95%]
 part3_sharepoint/tests/test_part3.py::test_throttling_retry_waits_for_retry_after_then_succeeds PASSED [100%]
 
-============================= 20 passed in 1.62s ==============================
+============================= 20 passed in 1.11s ==============================

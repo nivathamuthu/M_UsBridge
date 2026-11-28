@@ -1,6 +1,5 @@
 ============================= test session starts =============================
 platform win32 -- Python 3.14.3, pytest-9.2.0, pluggy-1.7.0 -- D:\GitHub\US_Bridge\M_USBridge_Exercise\.venv\Scripts\python.exe
-cachedir: .pytest_cache
 rootdir: D:\GitHub\US_Bridge\M_USBridge_Exercise
 plugins: anyio-4.16.0
 collecting ... collected 195 items
@@ -201,4 +200,4 @@ part2_design_agent/code/tests/test_report.py::test_new_report_is_draft_with_no_a
 part2_design_agent/code/tests/test_report.py::test_approved_report_shows_name_and_date PASSED [ 99%]
 part2_design_agent/code/tests/test_report.py::test_stopped_report_says_no_calculation PASSED [100%]
 
-============================= 195 passed in 9.15s =============================
+============================= 195 passed in 9.32s =============================

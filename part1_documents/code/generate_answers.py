@@ -90,9 +90,10 @@ def render_q3(change_rows, details, index):
         problems = ask.verify_change_row(row, details[row["change_id"]], sections)
         (failed if problems else verified).append((row, problems))
     lines = ["## Question 3", "", f"**{questions.Q3}**", "",
-             f"Answered from the rows of `changes.csv` (the comparison of the {parse.OLD} and {parse.NEW} editions, "
-             "STEEL_SCOPE rows only: Items 513 and 514 and the structural-steel parts of Item 711; the other Items are in "
-             "`changes_other_items.csv` and are not used here), not from retrieval. "
+             f"Answered from the verified rows of `changes.csv` ({len(change_rows)} curated rows across the compared "
+             f"specifications: 33 preserved STEEL_SCOPE rows plus {max(len(change_rows) - 33, 0)} PDF-verified "
+             f"meaningful rows merged from `changes_other_items.csv`, excluding formatting-only, artifact, wording-only, "
+             f"and incorrect pairings; `changes_other_items.csv` is retained as a supplementary audit file), not from retrieval. "
              f"Rows about coating, galvanizing or surface preparation (keywords: {', '.join(questions.Q3_KEYWORDS)}): "
              f"{len(matched)}; verified (their text is inside the cited section and on the cited PDF page of each edition): "
              f"{len(verified)}.", ""]

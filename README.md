@@ -209,3 +209,5 @@ The hashes were recalculated and match. Both files are byte-identical to the fil
   - Compare tab filters: earlier browser test checked 376 filter combinations; the updated `AppTest` verifies filtering (`added`, `removed`, `changed`, `topic`) and side-by-side panels directly on the current 179-row `changes.csv`.
   - **Bug found and fixed:** for sentence-level changes one section is blank in `changes.csv`, and the page previously said that the section does not exist. The page now shows the aligned section with the same number (verified for all blank-side `changed` rows in `changes.csv`).
   - Not done: the results table is a canvas grid, so its column layout was checked by screenshot only on a narrow window; the CSV download button is covered by a unit test but was not clicked in the browser; I did not test other browsers or screen sizes.
+#   M _ U s B r i d g e  
+ 

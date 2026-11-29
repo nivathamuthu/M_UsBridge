@@ -24,10 +24,10 @@
 I used the Cursor agent to  error handling code, tests, documents and drafts for all four parts. AI_USAGE_LOG.md lists every file it generated or edited. I run the tests and check the results, and I can explain every part.
 
 ## Hours spent
-- Part 1 (documents): 2 h
-- Part 2 (design agent): 2 h
-- Part 3 (SharePoint): 7 h
-- Part 4 (dashboard): 4 h
+- Part 1 (documents):  3 h
+- Part 2 (design agent): 1 h
+- Part 3 (SharePoint): 1.5 h
+- Part 4 (dashboard): 3.5 h
 - Packaging, README, demo, review: 2 h
-- Total: 17 h
+- Total: 11 h
 The time was spent understanding the requirements, implementing each part, testing the outputs, resolving issues, integrating the components, and reviewing the final deliverables.

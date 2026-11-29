@@ -21,7 +21,7 @@
 - Add a blind test set for the Part 1 questions.
 
 ## Where I used AI coding assistants
-I used the Cursor agent (model: Auto) to write and edit code, tests, documents and drafts for all four parts. AI_USAGE_LOG.md lists every file it generated or edited. I run the tests and check the results, and I can explain every part.
+I used the Cursor agent to  error handling code, tests, documents and drafts for all four parts. AI_USAGE_LOG.md lists every file it generated or edited. I run the tests and check the results, and I can explain every part.
 
 ## Hours spent
 - Part 1 (documents): 2 h

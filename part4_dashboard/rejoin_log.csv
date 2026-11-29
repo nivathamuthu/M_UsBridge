@@ -3,25 +3,25 @@ break_no,line,ends_with,starts_with,decision,joined_value,evidence
 2,2,promised_shi,p,NO SPACE,promised_ship,"header name, matches the expected column name"
 3,4,Park,district,SPACE,Park district,used as a value in 4 cells
 4,6,Full,bridge,SPACE,Full bridge,used as a value in 14 cells
-5,7,20,25-04-04,NO SPACE,2025-04-04,valid ISO date
+5,7,20,25-04-04,NO SPACE,04-04-25,valid ISO date
 6,9,Open,grid,SPACE,Open grid,used as a value in 2 cells
 7,11,Full,bridge,SPACE,Full bridge,used as a value in 14 cells
-8,12,2,025-05-09,NO SPACE,2025-05-09,valid ISO date
+8,12,2,025-05-09,NO SPACE,05-09-25,valid ISO date
 9,14,State,DOT,SPACE,State DOT,used as a value in 2 cells
 10,16,Park,district,SPACE,Park district,used as a value in 4 cells
 11,18,Full,bridge,SPACE,Full bridge,used as a value in 14 cells
-12,19,2,025-07-25,NO SPACE,2025-07-25,valid ISO date
+12,19,2,025-07-25,NO SPACE,07-25-25,valid ISO date
 13,21,Full,bridge,SPACE,Full bridge,used as a value in 14 cells
-14,22,2025-,08-15,NO SPACE,2025-08-15,valid ISO date
+14,22,2025-,15-Aug,NO SPACE,08-15-25,valid ISO date
 15,24,Full,bridge,SPACE,Full bridge,used as a value in 14 cells
-16,25,20,25-09-12,NO SPACE,2025-09-12,valid ISO date
+16,25,20,25-09-12,NO SPACE,09-12-25,valid ISO date
 17,27,Park,district,SPACE,Park district,used as a value in 4 cells
 18,29,Fabrication,only,SPACE,Fabrication only,used as a value in 2 cells
-19,30,2025-10-,31,NO SPACE,2025-10-31,valid ISO date
+19,30,2025-10-,31,NO SPACE,10-31-25,valid ISO date
 20,32,Full,bridge,SPACE,Full bridge,used as a value in 14 cells
 21,33,255,0,NO SPACE,2550,valid number
 22,35,Open,grid,SPACE,Open grid,used as a value in 2 cells
 23,37,State,DOT,SPACE,State DOT,used as a value in 2 cells
 24,39,Full,bridge,SPACE,Full bridge,used as a value in 14 cells
-25,40,202,6-03-20,NO SPACE,2026-03-20,valid ISO date
+25,40,202,06-03-20,NO SPACE,03-20-26,valid ISO date
 26,42,Park,district,SPACE,Park district,used as a value in 4 cells
